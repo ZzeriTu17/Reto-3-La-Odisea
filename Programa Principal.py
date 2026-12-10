@@ -67,6 +67,22 @@ def fn_MostrarEstaciones_vo(estaciones_lst):
         )
     return
 
+def fn_MostrarInventario_vo(inventario_lst):
+
+    if len(inventario_lst) == 0:
+        print("No hay trabajadores")
+        return
+
+    for pieza_dict in inventario_lst:
+        print(
+            str(pieza_dict["id_componente"]) + " | "
+            + pieza_dict["nombre"] + " | "
+            + str(pieza_dict["cantidad"]) + " | "
+            + str(pieza_dict["stock_minimo"]) + " | "
+            + pieza_dict["proveedor"] + " | "
+        )
+    return
+
 #==============================================
 def fn_main_():
     
@@ -113,7 +129,7 @@ def fn_main_():
             case "2":
                 fn_MostrarEstaciones_vo(estaciones_lst)
             case "3":
-                cowsay.trex("correr Gestión de componentes")
+                fn_MostrarInventario_vo(inventario_lst)
             case "4":
                 cowsay.cheese("correr Registro de produucción")
             case "5":
