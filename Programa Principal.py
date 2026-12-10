@@ -46,6 +46,7 @@ def fn_main_():
         print("7. Mantenimiento de estaciones") # Mantenimiento, Estacion_trabajo
         print("8. Estadísticas y sostenibilidad")
         print("9. Guardar y cargar")
+        print("10. Juego de empleabilidad")
         print("0. Salir")
 
         try:
@@ -73,6 +74,8 @@ def fn_main_():
                 cowsay.ghostbusters("correr Estadísticas y sostenibilidad")
             case "9":
                 cowsay.kitty("correr Guardar y cargar")
+            case "10":
+                cowsay.milk("Correr Juego de empleabilidad")
             case "0":
                 # salir
                 cowsay.meow("Adios!")
