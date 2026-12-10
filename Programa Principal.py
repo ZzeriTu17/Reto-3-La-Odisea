@@ -51,7 +51,21 @@ def fn_MostrarTrabajadores_vo(trabajadores_lst):
     return
 
 
+def fn_MostrarEstaciones_vo(estaciones_lst):
 
+    if len(estaciones_lst) == 0:
+        print("No hay trabajadores")
+        return
+
+    for estacion_dict in estaciones_lst:
+        print(
+            str(estacion_dict["id_estacion"]) + " | "
+            + estacion_dict["nombre"] + " | "
+            + estacion_dict["estado"] + " | "
+            + estacion_dict["proceso"] + " | "
+            + estacion_dict["instrucciones"] + " | "
+        )
+    return
 
 #==============================================
 def fn_main_():
@@ -97,7 +111,7 @@ def fn_main_():
             case "1":
                 fn_MostrarTrabajadores_vo(trabajadores_lst)
             case "2":
-                cowsay.beavis("correr Consulta de estaciones")
+                fn_MostrarEstaciones_vo(estaciones_lst)
             case "3":
                 cowsay.trex("correr Gestión de componentes")
             case "4":
