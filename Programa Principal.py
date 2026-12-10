@@ -1,5 +1,27 @@
 import cowsay
+import json
 
+ARCHIVO_TRABAJADORES_str = "empleados.json"
+ARCHIVO_ESTACIONES_str = "estaciones.json"
+ARCHIVO_INVENTARIO_str = "inventario.json"
+ARCHIVO_PRODUCCION_str = "produccion.json"
+ARCHIVO_CALIDAD_str = "calidad.json"
+ARCHIVO_VEHICULOS_str = "vehiculos.json"
+ARCHIVO_MANTENIMIENTOS_str = "mantenimientos.json"
+ARCHIVO_SOSTENIBILIDAD_str = "sostenibilidad.json"
+ARCHIVO_EMPLEABILIDAD_str = "empleabilidad.json"
+
+def fn_CargarDatos_lst(archivo_str):
+    try:
+        with open(archivo_str, "r", encoding="utf-8") as fichero_file:
+            datos_lst = json.load(fichero_file)
+            return datos_lst
+    except FileNotFoundError:
+        print("No existe este archivo")
+        return []
+    except json.JSONDecodeError:
+        print("Este archivo no tiene JSON")
+        return []
 
 
 
@@ -11,22 +33,15 @@ import cowsay
 #==============================================
 def fn_main_():
     
-    # trabajadores_lst = fn_CargarDatos_lst(ARCHIVO_TRABAJADORES_str)
-    # turnos_lst = fn_CargarDatos_lst(ARCHIVO_TURNOS_str)
-
-    # fabricas_lst = fn_CargarDatos_lst(ARCHIVO_FABRICAS_str)
-    # estaciones_lst = fn_CargarDatos_lst(ARCHIVO_ESTACIONES_str)
-    # procesos_lst = fn_CargarDatos_lst(ARCHIVO_PROCESOS_str)
-
-    # proveedores_lst = fn_CargarDatos_lst(ARCHIVO_PROVEEDORES_str)
-    # tipos_componentes_lst = fn_CargarDatos_lst(ARCHIVO_TIPOS_COMPONENTES_str)
-    # componentes_lst = fn_CargarDatos_lst(ARCHIVO_COMPONENTES_str)
-
-    # produccion_lst = fn_CargarDatos_lst(ARCHIVO_PRODUCCION_str)
-    # controles_calidad_lst = fn_CargarDatos_lst(ARCHIVO_CALIDAD_str)
-
-    # vehiculos_lst = fn_CargarDatos_lst(ARCHIVO_VEHICULOS_str)
-    # mantenimientos_lst = fn_CargarDatos_lst(ARCHIVO_MANTENIMIENTOS_str)
+    trabajadores_lst = fn_CargarDatos_lst(ARCHIVO_TRABAJADORES_str)
+    estaciones_lst = fn_CargarDatos_lst(ARCHIVO_ESTACIONES_str)
+    inventario_lst = fn_CargarDatos_lst(ARCHIVO_INVENTARIO_str)
+    produccion_lst = fn_CargarDatos_lst(ARCHIVO_PRODUCCION_str)
+    calidad_lst = fn_CargarDatos_lst(ARCHIVO_CALIDAD_str)
+    vehiculos_lst = fn_CargarDatos_lst(ARCHIVO_VEHICULOS_str)
+    mantenimientos_lst = fn_CargarDatos_lst(ARCHIVO_MANTENIMIENTOS_str)
+    sostenibilidad_lst = fn_CargarDatos_lst(ARCHIVO_SOSTENIBILIDAD_str)
+    preguntas_empleabilidad_lst = fn_CargarDatos_lst(ARCHIVO_EMPLEABILIDAD_str)
 
     # estados_estaciones_set = set()
 
