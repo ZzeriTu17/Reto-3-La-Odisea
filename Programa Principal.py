@@ -23,9 +23,32 @@ def fn_CargarDatos_lst(archivo_str):
         print("Este archivo no tiene JSON")
         return []
 
+def fn_GuardarDatos_vo ():
+    with open(ARCHIVO_PRODUCCION_str, "w", encoding="utf-8") as fichero_file:
+        json.dump(produccion_lst, fichero_file, indent=4, ensure_ascii=False)
+    with open(ARCHIVO_CALIDAD_str, "w", encoding="utf-8") as fichero_file:
+        json.dump(calidad_lst, fichero_file, indent=4, ensure_ascii=False)
+    with open(ARCHIVO_MANTENIMIENTOS_str, "w", encoding="utf-8") as fichero_file:
+        json.dump(mantenimientos_lst, fichero_file, indent=4, ensure_ascii=False)
 
+    return
 
+def fn_MostrarTrabajadores_vo(trabajadores_lst):
 
+    if len(trabajadores_lst) == 0:
+        print("No hay trabajadores")
+        return
+
+    for trabajador_dict in trabajadores_lst:
+        print(
+            str(trabajador_dict["id_operador"]) + " | "
+            + trabajador_dict["nombre"] + " | "
+            + trabajador_dict["apellidos"] + " | "
+            + trabajador_dict["puesto"] + " | "
+            + trabajador_dict["turno"] + " | "
+            + str(trabajador_dict["id_estacion"]) + " | "
+        )
+    return
 
 
 
@@ -49,7 +72,7 @@ def fn_main_():
     #     estados_estaciones_set.update(estacion_dict["Estado"])
     
     while True:
-        print("|||====================|||")
+        print("\n|||====================|||")
         print("|||     Kbyte SL       |||")
         print("|||====================|||")
         print("1. Gestión de trabajadores y turnos") # Operador, Turno, Estacion_Trabajo
@@ -65,14 +88,14 @@ def fn_main_():
         print("0. Salir")
 
         try:
-            opcion_int = input("Elige una opción.")
+            opcion_int = input("Elige una opción. 1\n")
         except ValueError:
             print("Intruduce un número valido.")
             continue
 
         match opcion_int:
             case "1":
-                cowsay.cow("correr Gestion de trabajadores")
+                fn_MostrarTrabajadores_vo(trabajadores_lst)
             case "2":
                 cowsay.beavis("correr Consulta de estaciones")
             case "3":
@@ -97,5 +120,5 @@ def fn_main_():
                 break
             case _:
                 print("Introduce un número valido.")
-
+                
 fn_main_()
