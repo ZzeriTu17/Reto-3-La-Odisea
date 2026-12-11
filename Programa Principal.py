@@ -145,6 +145,24 @@ def fn_ControlCalidad_vo(calidad_lst):
     print("Registro añadido")
 
     return calidad_lst
+
+
+def fn_GestionarVehiculos_vo(vehiculos_lst):
+
+    if len(vehiculos_lst) == 0:
+        print("No hay vehiculos")
+        return
+
+    for vehiculo_dict in vehiculos_lst:
+        print(
+            str(vehiculo_dict["id_vehiculo"]) + " | "
+            + vehiculo_dict["modelo"] + " | "
+            + vehiculo_dict["estado"] + " | "
+            + str(vehiculo_dict["componentes_montados"]) + " | "
+        )
+    return
+
+
 def fn_PreguntasEmpleabilidad_vo():
 
     """
@@ -334,7 +352,7 @@ def fn_main_():
             case "5":
                 calidad_lst = fn_ControlCalidad_vo(calidad_lst)
             case "6":
-                cowsay.dragon("correr Gestión de vehiculos")
+                fn_GestionarVehiculos_vo(vehiculos_lst)
             case "7":
                 cowsay.fox("correr Mantenimiento de estaciones")
             case "8":
@@ -342,9 +360,7 @@ def fn_main_():
             case "9":
                 fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst)
             case "10":
-                fn_PreguntasEmpleabilidad_vo()
-                
-
+                fn_PreguntasEmpleabilidad_vo()                
             case "0":
                 cowsay.meow("Adios!")
                 break
