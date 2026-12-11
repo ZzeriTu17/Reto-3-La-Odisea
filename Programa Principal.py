@@ -114,6 +114,73 @@ def fn_RegistrarProduccion_vo(produccion_lst):
     print("Registro añadido")
 
     return produccion_lst
+#======================================================
+def preguntas_empleabilidad_lst():
+
+    """
+    Prints con las preguntas (1. / 2. / etc.) HECHO
+    Prints con las respuestas (a,b,c) HECHO
+
+    Crear if/else con un contador que añada cada pregunta correcta 1 punto
+    
+    Mostrarle al usuario su nota
+    
+    (Mostrar: "aprobado o suspendido")
+    """
+
+    print("1. ¿Cuál es el orden ascendente correcto de los órganos jurisdiccionales laborales?\n") 
+
+    print("a. Inspección de trabajo --> Juzgado de lo social --> Tribunal Constitucional\n") 
+
+    print("b. Juzgado de lo Social --> Tribunal Supremo de Justicia --> Audiencia Nacional --> Tribunal Supremo\n")
+
+    print("c. Juzgado de Primera Instancia --> Audiencia Provincial --> Tribunal Supremo\n\n") 
+
+
+    print("2. ¿Cuál de los siguientes derechos laborales tiene la consideración de derecho fundamental derivado de la Constitución y goza de protección reforzada?\n") 
+
+    print("a. La libre sindicación, el derecho de huelga y el derecho de reunión.\n")
+
+    print("b. El derecho a la ocupación efectiva y a la promoción profesional.\n")
+
+    print("c. El derecho a la desconexión digital.\n\n")
+
+
+    print("3. ¿Qué contratos de trabajo son los únicos que pueden celebrarse válidamente de forma verbal según el art. 8 ET?\n")
+
+    print("a. El contrato fijo discontinuo y el contrato de sustitución.\n")
+
+    print("b. El contrato indefinido ordinario y el contrato por circunstancias de la producción a tiempo completo con duración inferior a 4 semanas.\n")
+
+    print("c. Todos los contratos cuyo salario no supere el SMI.\n\n")
+
+
+    print("4. Si un joven firma un contrato de formación en alternancia de 2 años, cuál es el porcentaje máximo de jornada de trabajo efectivo que puede realizar el primer y segundo año?\n")
+
+    print("a. Máximo 65/100 de la jornada el primer año y 85/100 el segundo año.\n")
+
+    print("b. Máximo 75/100 el primer año y 80/100 el segundo.\n")
+
+    print("c. Máximo 80/100 el primero y 90/100 el segundo año.\n\n")
+
+
+    print("5. ¿En qué único supuesto puede embargarse la cuantía correspondiente al SMI?\n")
+
+    print("a. Para pagar deudas tributarias con Hacienda o multas de tráfico.\n")
+
+    print("b. Para pagar pensiones alimenticias de los hijos o del cónyuge en separaciones o divorcios.\n")
+
+    print("c. Para saldar préstamos hipotecarios impagados.\n\n")
+
+
+    print("6. ¿Cuántos días naturales se liquidan en la nómina de un trabajador de remuneración mensual y cuándo no es necesario que el trabajador firme la nómina?\n")
+
+    print("a. 30 días naturales, en todos los meses. No requiere firma cuando el salario abona mediante transferencia bancaria.\n")
+
+    print("b. Se liquidan 30 días naturales y solo se deja de firmar si se paga en efectivo.\n")
+
+    print("c. Se deben liquidar los días del mes (28, 30, 31), y se debe firmar siempre aunque sea por transferencia bancaria.\n\n")
+
 
 #==============================================
 def fn_main_():
