@@ -114,8 +114,38 @@ def fn_RegistrarProduccion_vo(produccion_lst):
     print("Registro añadido")
 
     return produccion_lst
-#======================================================
-def fn_preguntas_empleabilidad_vo():
+
+
+
+def fn_ControlCalidad_vo(calidad_lst):
+    
+    id_control_int = len(calidad_lst) + 1
+
+    try:
+        id_componente_int = int(input("ID de la pieza: "))
+        id_vehiculo_int = int(input("ID del vehiculo: "))
+        id_operador_int = int(input("ID del operador: "))
+        resultado_str = input("Resultado del control: ")
+        descripcion_defecto_str = input("Que defecto tiene (si lo hay): ")
+    except ValueError:
+        print("Introduce un número válido.")
+        return
+
+    calidad_dict = {
+        "id_control": id_control_int,
+        "id_componente": id_componente_int,
+        "id_vehiculo": id_vehiculo_int,
+        "id_operador": id_operador_int,
+        "resultado": resultado_str,
+        "descripcion_defecto": descripcion_defecto_str
+    }
+
+    calidad_lst.append(calidad_dict)
+
+    print("Registro añadido")
+
+    return calidad_lst
+def fn_PreguntasEmpleabilidad_vo():
 
     """
     Prints con las preguntas (1. / 2. / etc.) 
@@ -246,10 +276,10 @@ def fn_preguntas_empleabilidad_vo():
         print("Respuesta incorrecta.")
     
     if contador_int >= 3:
-        print("Cuestionario aprobado. Tu nota es: ", contador_int)
+        print("Cuestionario aprobado. Tu nota es: ", contador_int , "/ 6")
 
     else:
-        print("Cuestionario suspendido. Tu nota es: ", contador_int)
+        print("Cuestionario suspendido. Tu nota es: ", contador_int , "/ 6")
 
     return
 #==============================================
@@ -287,7 +317,7 @@ def fn_main_():
         print("0. Salir")
 
         try:
-            opcion_int = input("Elige una opción. 1\n")
+            opcion_int = input("Elige una opción. \n")
         except ValueError:
             print("Intruduce un número valido.")
             continue
@@ -302,7 +332,7 @@ def fn_main_():
             case "4":
                 produccion_lst = fn_RegistrarProduccion_vo(produccion_lst)
             case "5":
-                cowsay.daemon("correr Control de calidad")
+                calidad_lst = fn_ControlCalidad_vo(calidad_lst)
             case "6":
                 cowsay.dragon("correr Gestión de vehiculos")
             case "7":
@@ -312,8 +342,7 @@ def fn_main_():
             case "9":
                 fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst)
             case "10":
-                cowsay.milk("Correr Juego de empleabilidad")
-                fn_preguntas_empleabilidad_vo()
+                fn_PreguntasEmpleabilidad_vo()
                 
 
             case "0":
@@ -322,11 +351,4 @@ def fn_main_():
             case _:
                 print("Introduce un número valido.")
 
-trabajadores_lst = fn_CargarDatos_lst(ARCHIVO_TRABAJADORES_str)
-estaciones_lst = fn_CargarDatos_lst(ARCHIVO_ESTACIONES_str)
-inventario_lst = fn_CargarDatos_lst(ARCHIVO_INVENTARIO_str)
-
-print("TRABAJADORES:", trabajadores_lst)
-print("ESTACIONES:", estaciones_lst)
-print("INVENTARIO:", inventario_lst)    
 fn_main_()
