@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Factory</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+   
+</head>
+
+<body>
+
+    <header>
+        <h1>SMART FACTORY</h1>
+        <p>Bienvenidos a nuestra fábrica de coches</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#productos">Productos</a>
+        <a href="#fabricacion">Fabricación</a>
+        <a href="#animaciones">Animaciones</a>
+        <a href="#sostenibilidad">Sostenibilidad</a>
+        <a href="#ingles">English</a>
+    </nav>
+
+
+    <section id="inicio">
+        <h2>Inicio</h2>
+
+        <p>
+            Somos Smart Factory, una empresa dedicada a la fabricación
+            de coches. Nuestro objetivo es fabricar vehículos de calidad
+            utilizando diferentes máquinas y tecnologías.
+        </p>
+
+        <p>
+            En esta página puedes conocer nuestros coches y ver cómo
+            funciona nuestra fábrica.
+        </p>
+    </section>
+
+
+    <section id="nosotros">
+        <h2>Sobre nosotros</h2>
+
+        <p>
+            Somos un equipo de tres integrantes que está desarrollando
+            este proyecto para la asignatura de Lenguaje de Marcas.
+        </p>
+
+        <p>
+            Cada integrante ha trabajado en una parte diferente
+            del proyecto.
+        </p>
+    </section>
+
+
+    <section id="productos">
+        <h2>Nuestros coches</h2>
+
+        <div class="productos">
+
+            <div class="producto">
+                <h3>Smart Basic</h3>
+
+                <div class="coche">
+                    <div class="rueda rueda1"></div>
+                    <div class="rueda rueda2"></div>
+                </div>
+
+                <p>Modelo sencillo y económico.</p>
+                <p>Precio: 15.000 €</p>
+            </div>
+
+            <div class="producto">
+                <h3>Smart Sport</h3>
+
+                <div class="coche" style="background-color:red;">
+                    <div class="rueda rueda1"></div>
+                    <div class="rueda rueda2"></div>
+                </div>
+
+                <p>Modelo deportivo y moderno.</p>
+                <p>Precio: 22.000 €</p>
+            </div>
+
+            <div class="producto">
+                <h3>Smart Electric</h3>
+
+                <div class="coche" style="background-color:green;">
+                    <div class="rueda rueda1"></div>
+                    <div class="rueda rueda2"></div>
+                </div>
+
+                <p>Modelo eléctrico y sostenible.</p>
+                <p>Precio: 25.000 €</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section id="selector">
+        <h2>Construye tu coche</h2>
+
+        <p>Elige las características de tu coche:</p>
+
+        <label>Color:</label>
+
+        <select id="color">
+            <option value="blue">Azul</option>
+            <option value="red">Rojo</option>
+            <option value="green">Verde</option>
+            <option value="black">Negro</option>
+        </select>
+
+        <br>
+
+        <label>Tipo de ruedas:</label>
+
+        <select id="ruedas">
+            <option value="normales">Normales</option>
+            <option value="grandes">Grandes</option>
+        </select>
+
+        <br>
+
+        <button onclick="crearCoche()">Crear coche</button>
+
+        <div id="cochePersonalizado" class="coche">
+            <div class="rueda rueda1"></div>
+            <div class="rueda rueda2"></div>
+        </div>
+
+        <p id="resultado">Tu coche aparecerá aquí.</p>
+    </section>
+
+
+    <section id="fabricacion">
+        <h2>Proceso de fabricación</h2>
+
+        <p>En nuestra fábrica seguimos estos pasos:</p>
+
+        <ol>
+            <li>Diseño del coche.</li>
+            <li>Montaje del chasis.</li>
+            <li>Colocación de las ruedas.</li>
+            <li>Soldadura de las piezas.</li>
+            <li>Pintura del vehículo.</li>
+            <li>Control de calidad.</li>
+        </ol>
+    </section>
+
+
+    <section id="animaciones">
+        <h2>Animaciones de nuestra fábrica</h2>
+
+        <p>Estas animaciones muestran algunas partes del proceso de fabricación.</p>
+
+        <div class="animacion">
+            <h3>1. Transporte del coche</h3>
+
+            <div class="carretera">
+                <div id="coche1"></div>
+            </div>
+
+            <button onclick="moverCoche()">Ver animación</button>
+        </div>
+
+
+        <div class="animacion">
+            <h3>2. Montaje de piezas</h3>
+
+            <div class="montaje">
+                <div class="pieza" id="pieza1" style="background-color:orange;"></div>
+                <div class="pieza" id="pieza2" style="background-color:blue;"></div>
+                <div class="pieza" id="pieza3" style="background-color:red;"></div>
+            </div>
+
+            <button onclick="montarPiezas()">Ver animación</button>
+        </div>
+
+
+        <div class="animacion">
+            <h3>3. Pintura del coche</h3>
+
+            <div class="zona-pintura">
+                <div id="coche3"></div>
+            </div>
+
+            <button onclick="pintarCoche()">Ver animación</button>
+        </div>
+
+    </section>
+
+
+    <section id="sostenibilidad">
+        <h2>Sostenibilidad</h2>
+
+        <p>
+            En Smart Factory queremos cuidar el medio ambiente.
+            Por eso intentamos utilizar materiales reciclables,
+            reducir los residuos y fabricar coches eléctricos.
+        </p>
+
+        <ul>
+            <li>Reducir la contaminación.</li>
+            <li>Ahorrar energía.</li>
+            <li>Reciclar materiales.</li>
+            <li>Utilizar energías renovables.</li>
+        </ul>
+    </section>
+
+
+    <section id="ingles">
+        <h2>English section</h2>
+
+        <h3>Our podcast</h3>
+
+        <p>
+            Listen to our podcast to learn more about Smart Factory
+            and how we manufacture our cars.
+        </p>
+
+        <audio controls>
+            <source src="multimedia/podcast.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <h3>Contact form</h3>
+
+        <p>Complete this form to contact our factory.</p>
+
+        <form action="#" method="get">
+
+            <label>Name:</label><br>
+            <input type="text" name="name" required>
+            <br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" required>
+            <br>
+
+            <label>Choose your favourite car:</label><br>
+
+            <select name="car">
+                <option>Smart Basic</option>
+                <option>Smart Sport</option>
+                <option>Smart Electric</option>
+            </select>
+
+            <br>
+
+            <label>Message:</label><br>
+            <textarea name="message" rows="4" cols="30"></textarea>
+
+            <br>
+
+            <button type="submit">Send</button>
+
+        </form>
+    </section>
+
+
+    <section id="trabajos">
+        <h2>Trabajos de los integrantes</h2>
+
+        <p>Estos son los trabajos individuales del equipo:</p>
+
+        <ul>
+            <li><a href="animaciones/integrante1.html">Trabajo integrante 1</a></li>
+            <li><a href="animaciones/integrante2.html">Trabajo integrante 2</a></li>
+            <li><a href="animaciones/integrante3.html">Trabajo integrante 3</a></li>
+        </ul>
+    </section>
+
+
+    <footer>
+        <p>SMART FACTORY - Proyecto de Lenguaje de Marcas</p>
+        <p>Equipo de 3 integrantes</p>
+    </footer>
+
+
+    <script>
+
+        // SELECTOR DE COCHES
+
+        function crearCoche() {
+
+            let color = document.getElementById("color").value;
+            let ruedas = document.getElementById("ruedas").value;
+
+            let coche = document.getElementById("cochePersonalizado");
+
+            coche.style.backgroundColor = color;
+
+            let ruedasCoche = coche.querySelectorAll(".rueda");
+
+            if (ruedas == "grandes") {
+                ruedasCoche.forEach(function(rueda) {
+                    rueda.style.width = "25px";
+                    rueda.style.height = "25px";
+                });
+            } else {
+                ruedasCoche.forEach(function(rueda) {
+                    rueda.style.width = "20px";
+                    rueda.style.height = "20px";
+                });
+            }
+
+            document.getElementById("resultado").textContent =
+                "Has creado un coche de color " + color +
+                " con ruedas " + ruedas + ".";
+        }
+
+
+        // ANIMACION 1: TRANSPORTE
+
+        function moverCoche() {
+
+            let coche = document.getElementById("coche1");
+
+            coche.animate([
+                { left: "0%" },
+                { left: "85%" }
+            ], {
+                duration: 3000,
+                iterations: 2,
+                direction: "alternate"
+            });
+
+        }
+
+
+        // ANIMACION 2: MONTAJE
+
+        function montarPiezas() {
+
+            let piezas = [
+                document.getElementById("pieza1"),
+                document.getElementById("pieza2"),
+                document.getElementById("pieza3")
+            ];
+
+            piezas.forEach(function(pieza, i) {
+
+                pieza.animate([
+                    { transform: "translateY(-40px)" },
+                    { transform: "translateY(0px)" }
+                ], {
+                    duration: 1000,
+                    delay: i * 500,
+                    iterations: 2,
+                    direction: "alternate"
+                });
+
+            });
+
+        }
+
+
+        // ANIMACION 3: PINTURA
+
+        function pintarCoche() {
+
+            let coche = document.getElementById("coche3");
+
+            coche.animate([
+                { backgroundColor: "blue" },
+                { backgroundColor: "red" },
+                { backgroundColor: "green" }
+            ], {
+                duration: 3000,
+                iterations: 2,
+                direction: "alternate"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
