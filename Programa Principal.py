@@ -115,18 +115,20 @@ def fn_RegistrarProduccion_vo(produccion_lst):
 
     return produccion_lst
 #======================================================
-def preguntas_empleabilidad_lst():
+def fn_preguntas_empleabilidad_vo():
 
     """
-    Prints con las preguntas (1. / 2. / etc.) --> HECHO
-    Prints con las respuestas (a,b,c) --> HECHO
+    Prints con las preguntas (1. / 2. / etc.) 
+    Prints con las respuestas (a,b,c) 
 
-    Crear if/else con un contador que añada cada pregunta correcta 1 punto --> EN PROCESO
+    Crear if/else con un contador que añada cada pregunta correcta 1 punto 
     
     Mostrarle al usuario su nota
     
     (Mostrar: "aprobado o suspendido")
     """
+    contador_int = 0
+
 
     print("1. ¿Cuál es el orden ascendente correcto de los órganos jurisdiccionales laborales?\n") 
 
@@ -135,6 +137,15 @@ def preguntas_empleabilidad_lst():
     print("b. Juzgado de lo Social --> Tribunal Supremo de Justicia --> Audiencia Nacional --> Tribunal Supremo\n") #CORRECTA
 
     print("c. Juzgado de Primera Instancia --> Audiencia Provincial --> Tribunal Supremo\n\n") 
+
+    respuesta1 = str(input("Seleccione la respuesta correcta: "))
+
+    if respuesta1 == "b":
+        print("Respuesta correcta.")
+        contador_int = contador_int + 1
+
+    else:
+        print("Respuesta incorrecta.")
 
 
     print("2. ¿Cuál de los siguientes derechos laborales tiene la consideración de derecho fundamental derivado de la Constitución y goza de protección reforzada?\n") 
@@ -145,6 +156,17 @@ def preguntas_empleabilidad_lst():
 
     print("c. El derecho a la desconexión digital.\n\n")
 
+    respuesta2 = str(input("Seleccione la respuesta correcta: "))
+
+    if respuesta2 == "a":
+        print("Respuesta correcta.")
+        contador_int = contador_int + 1
+
+    else:
+        print("Respuesta incorrecta.")
+
+
+
 
     print("3. ¿Qué contratos de trabajo son los únicos que pueden celebrarse válidamente de forma verbal según el art. 8 ET?\n")
 
@@ -153,6 +175,18 @@ def preguntas_empleabilidad_lst():
     print("b. El contrato indefinido ordinario y el contrato por circunstancias de la producción a tiempo completo con duración inferior a 4 semanas.\n") #CORRECTA
 
     print("c. Todos los contratos cuyo salario no supere el SMI.\n\n")
+
+    respuesta3 = str(input("Seleccione la respuesta correcta: "))
+
+    if respuesta3 == "b":
+        print("Respuesta correcta.")
+        contador_int = contador_int + 1
+    
+    else:
+        print("Respuesta incorrecta.")
+        
+
+
 
 
     print("4. Si un joven firma un contrato de formación en alternancia de 2 años, cuál es el porcentaje máximo de jornada de trabajo efectivo que puede realizar el primer y segundo año?\n")
@@ -163,6 +197,17 @@ def preguntas_empleabilidad_lst():
 
     print("c. Máximo 80/100 el primero y 90/100 el segundo año.\n\n")
 
+    respuesta4 = str(input("Seleccione la respuesta correcta: "))
+
+    if respuesta4 == "a":
+        print("Respuesta correcta.")
+        contador_int = contador_int + 1
+        
+    else:
+        print("Respuesta incorrecta.")
+
+
+
 
     print("5. ¿En qué único supuesto puede embargarse la cuantía correspondiente al SMI?\n")
 
@@ -171,6 +216,16 @@ def preguntas_empleabilidad_lst():
     print("b. Para pagar pensiones alimenticias de los hijos o del cónyuge en separaciones o divorcios.\n") #CORRECTA
 
     print("c. Para saldar préstamos hipotecarios impagados.\n\n")
+
+    respuesta5 = str(input("Seleccione la respuesta correcta: "))
+
+    if respuesta5 == "b":
+        print("Respuesta correcta.")
+        contador_int = contador_int + 1
+        
+    else:
+        print("Respuesta incorrecta.")
+
 
 
     print("6. ¿Cuántos días naturales se liquidan en la nómina de un trabajador de remuneración mensual y cuándo no es necesario que el trabajador firme la nómina?\n")
@@ -181,44 +236,22 @@ def preguntas_empleabilidad_lst():
 
     print("c. Se deben liquidar los días del mes (28, 30, 31), y se debe firmar siempre aunque sea por transferencia bancaria.\n\n")
 
-
-
-    respuesta1 = str(input("Seleccione la respuesta correcta: "))
-
-    respuesta2 = str(input("Seleccione la respuesta correcta: "))
-
-    respuesta3 = str(input("Seleccione la respuesta correcta: "))
-
-    respuesta4 = str(input("Seleccione la respuesta correcta: "))
-
-    respuesta5 = str(input("Seleccione la respuesta correcta: "))
-
     respuesta6 = str(input("Seleccione la respuesta correcta: "))
 
-    
-
-    if respuesta1 == "a":
-        print("")
-
-
-    if respuesta2 == "a":
-            print("")
-
-
-    if respuesta3 == "a":
-            print("")
-
-
-    if respuesta4 == "a":
-            print("")
-
-
-    if respuesta5 == "a":
-            print("")
-
-
     if respuesta6 == "a":
-            print("")
+        print("Respuesta correcta.")
+        contador_int = contador_int + 1
+        
+    else:
+        print("Respuesta incorrecta.")
+    
+    if contador_int >= 3:
+        print("Cuestionario aprobado. Tu nota es: ", contador_int)
+
+    else:
+        print("Cuestionario suspendido. Tu nota es: ", contador_int)
+
+    return
 #==============================================
 def fn_main_():
 
@@ -280,6 +313,9 @@ def fn_main_():
                 fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst)
             case "10":
                 cowsay.milk("Correr Juego de empleabilidad")
+                fn_preguntas_empleabilidad_vo()
+                
+
             case "0":
                 cowsay.meow("Adios!")
                 break
