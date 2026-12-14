@@ -1,11 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Smart Factory - 30 Questions Form</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
+
 <body>
-    
+
+    <header>
+        <h1>SMART FACTORY</h1>
+        <p>Customer & Platform Diagnosis Questionnaire (30 Questions)</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Back to Main Page</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2>30 Questions Diagnosis Form</h2>
+            <p>
+                Please answer the following 30 questions about our digital platform and support service.
+                Select an option for each question and use the text boxes to justify or explain your answer.
+            </p>
+
+            <form action="#" method="get">
+
+                <!-- Question 1 -->
+                <article class="pregunta">
+                    <p class="enunciado">1. How satisfied are you with the visual design and layout of our digital interface? (From 1 to 10)</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p1" value="1" required> 1</label>
+                        <label><input type="radio" name="p1" value="2"> 2</label>
+                        <label><input type="radio" name="p1" value="3"> 3</label>
+                        <label><input type="radio" name="p1" value="4"> 4</label>
+                        <label><input type="radio" name="p1" value="5"> 5</label>
+                        <label><input type="radio" name="p1" value="6"> 6</label>
+                        <label><input type="radio" name="p1" value="7"> 7</label>
+                        <label><input type="radio" name="p1" value="8"> 8</label>
+                        <label><input type="radio" name="p1" value="9"> 9</label>
+                        <label><input type="radio" name="p1" value="10"> 10</label>
+                    </div>
+                    <label for="just1" class="label-justificacion">Justify or explain your score:</label>
+                    <textarea id="just1" name="just1" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 2 -->
+                <article class="pregunta">
+                    <p class="enunciado">2. Is it easy to find information on our platform?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p2" value="Very easy" required> Very easy</label>
+                        <label><input type="radio" name="p2" value="Easy"> Easy</label>
+                        <label><input type="radio" name="p2" value="Not difficult"> Not difficult</label>
+                        <label><input type="radio" name="p2" value="Difficult"> Difficult</label>
+                        <label><input type="radio" name="p2" value="Very difficult"> Very difficult</label>
+                    </div>
+                    <label for="just2" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just2" name="just2" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 3 -->
+                <article class="pregunta">
+                    <p class="enunciado">3. How often do you need help to complete a task on our platform?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p3" value="Never" required> Never</label>
+                        <label><input type="radio" name="p3" value="Almost never"> Almost never</label>
+                        <label><input type="radio" name="p3" value="Sometimes"> Sometimes</label>
+                        <label><input type="radio" name="p3" value="Almost always"> Almost always</label>
+                        <label><input type="radio" name="p3" value="Always"> Always</label>
+                    </div>
+                    <label for="just3" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just3" name="just3" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 4 -->
+                <article class="pregunta">
+                    <p class="enunciado">4. Which is more important to you: a fast first answer or a detailed first answer?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p4" value="Fast answer" required> Fast answer</label>
+                        <label><input type="radio" name="p4" value="Detailed answer"> Detailed answer</label>
+                    </div>
+                    <label for="just4" class="label-justificacion">Justify or explain your choice:</label>
+                    <textarea id="just4" name="just4" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 5 -->
+                <article class="pregunta">
+                    <p class="enunciado">5. How satisfied are you with the accessibility options on our platform, for example, text contrast and keyboard navigation?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p5" value="Very satisfied" required> Very satisfied</label>
+                        <label><input type="radio" name="p5" value="Satisfied"> Satisfied</label>
+                        <label><input type="radio" name="p5" value="Dissatisfied"> Dissatisfied</label>
+                        <label><input type="radio" name="p5" value="Very dissatisfied"> Very dissatisfied</label>
+                        <label><input type="radio" name="p5" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just5" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just5" name="just5" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 6 -->
+                <article class="pregunta">
+                    <p class="enunciado">6. Have you ever recommended our digital platform to a colleague and shared your experience with them?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p6" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p6" value="No"> No</label>
+                        <label><input type="radio" name="p6" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just6" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just6" name="just6" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 7 -->
+                <article class="pregunta">
+                    <p class="enunciado">7. Did our web pages load quickly during your most recent visit?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p7" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p7" value="No"> No</label>
+                        <label><input type="radio" name="p7" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just7" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just7" name="just7" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 8 -->
+                <article class="pregunta">
+                    <p class="enunciado">8. If we redesigned our main menu, what shortcut would you also like to see on the home screen?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p8" value="Support tickets" required> Open support tickets</label>
+                        <label><input type="radio" name="p8" value="Live production status"> Live production status</label>
+                        <label><input type="radio" name="p8" value="Car configurator"> Car configurator</label>
+                        <label><input type="radio" name="p8" value="Other shortcut"> Other shortcut</label>
+                    </div>
+                    <label for="just8" class="label-justificacion">Specify the shortcut and explain why:</label>
+                    <input type="text" id="just8" name="just8" placeholder="Type here...">
+                </article>
+
+                <!-- Question 9 -->
+                <article class="pregunta">
+                    <p class="enunciado">9. When you opened your last support ticket, did you receive an automatic confirmation number instantly?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p9" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p9" value="No"> No</label>
+                        <label><input type="radio" name="p9" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just9" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just9" name="just9" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 10 -->
+                <article class="pregunta">
+                    <p class="enunciado">10. How easy is it to track the current status of an open support ticket on our platform?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p10" value="Very easy" required> Very easy</label>
+                        <label><input type="radio" name="p10" value="Easy"> Easy</label>
+                        <label><input type="radio" name="p10" value="Difficult"> Difficult</label>
+                        <label><input type="radio" name="p10" value="Very difficult"> Very difficult</label>
+                        <label><input type="radio" name="p10" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just10" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just10" name="just10" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 11 -->
+                <article class="pregunta">
+                    <p class="enunciado">11. How satisfied are you with our support team's response time?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p11" value="Very satisfied" required> Very satisfied</label>
+                        <label><input type="radio" name="p11" value="Satisfied"> Satisfied</label>
+                        <label><input type="radio" name="p11" value="Dissatisfied"> Dissatisfied</label>
+                        <label><input type="radio" name="p11" value="Very dissatisfied"> Very dissatisfied</label>
+                        <label><input type="radio" name="p11" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just11" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just11" name="just11" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 12 -->
+                <article class="pregunta">
+                    <p class="enunciado">12. Have our technical agents provided a permanent resolution to the issues you reported this year?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p12" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p12" value="No"> No</label>
+                        <label><input type="radio" name="p12" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just12" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just12" name="just12" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 13 -->
+                <article class="pregunta">
+                    <p class="enunciado">13. If a technical problem took more than two days to fix, how would you like us to update you on the resolution?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p13" value="Daily email updates" required> Daily email updates</label>
+                        <label><input type="radio" name="p13" value="Phone call"> Phone call</label>
+                        <label><input type="radio" name="p13" value="Status dashboard"> Status dashboard</label>
+                        <label><input type="radio" name="p13" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just13" class="label-justificacion">Justify or explain your preference:</label>
+                    <textarea id="just13" name="just13" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 14 -->
+                <article class="pregunta">
+                    <p class="enunciado">14. How satisfied are you with the tone and professionalism of our communication department?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p14" value="Very satisfied" required> Very satisfied</label>
+                        <label><input type="radio" name="p14" value="Satisfied"> Satisfied</label>
+                        <label><input type="radio" name="p14" value="Dissatisfied"> Dissatisfied</label>
+                        <label><input type="radio" name="p14" value="Very dissatisfied"> Very dissatisfied</label>
+                        <label><input type="radio" name="p14" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just14" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just14" name="just14" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 15 -->
+                <article class="pregunta">
+                    <p class="enunciado">15. Would you prefer to receive technical announcements in English only or in both English and your local language?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p15" value="English only" required> English only</label>
+                        <label><input type="radio" name="p15" value="Both English and local language"> Both English and local language</label>
+                        <label><input type="radio" name="p15" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just15" class="label-justificacion">Justify or explain your preference:</label>
+                    <textarea id="just15" name="just15" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 16 -->
+                <article class="pregunta">
+                    <p class="enunciado">16. During your last support call, did the agent follow a clear protocol to verify your request safely?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p16" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p16" value="No"> No</label>
+                        <label><input type="radio" name="p16" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just16" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just16" name="just16" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 17 -->
+                <article class="pregunta">
+                    <p class="enunciado">17. If you rated our overall support experience today, what final score would you give us?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p17" value="Very satisfied" required> Very satisfied</label>
+                        <label><input type="radio" name="p17" value="Satisfied"> Satisfied</label>
+                        <label><input type="radio" name="p17" value="Neither satisfied nor dissatisfied"> Neither satisfied nor dissatisfied</label>
+                        <label><input type="radio" name="p17" value="Dissatisfied"> Dissatisfied</label>
+                        <label><input type="radio" name="p17" value="Very dissatisfied"> Very dissatisfied</label>
+                    </div>
+                    <label for="just17" class="label-justificacion">Justify or explain your final score:</label>
+                    <textarea id="just17" name="just17" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 18 -->
+                <article class="pregunta">
+                    <p class="enunciado">18. Did you experience a service problem during your most recent visit?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p18" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p18" value="No"> No</label>
+                    </div>
+                    <label for="just18" class="label-justificacion">If yes, please describe the service problem you experienced:</label>
+                    <textarea id="just18" name="just18" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 19 -->
+                <article class="pregunta">
+                    <p class="enunciado">19. How clear are the communication department's messages?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p19" value="Very clear" required> Very clear</label>
+                        <label><input type="radio" name="p19" value="Clear"> Clear</label>
+                        <label><input type="radio" name="p19" value="A little bit clear"> A little bit clear</label>
+                        <label><input type="radio" name="p19" value="Unclear"> Unclear</label>
+                        <label><input type="radio" name="p19" value="Very unclear"> Very unclear</label>
+                    </div>
+                    <label for="just19" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just19" name="just19" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 20 -->
+                <article class="pregunta">
+                    <p class="enunciado">20. Would you rather receive service updates by email, text message, or another method?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p20" value="Email" required> Email</label>
+                        <label><input type="radio" name="p20" value="Text message"> Text message</label>
+                        <label><input type="radio" name="p20" value="Other method"> Other method</label>
+                    </div>
+                    <label for="just20" class="label-justificacion">Specify the other method or justify your choice:</label>
+                    <input type="text" id="just20" name="just20" placeholder="Type here...">
+                </article>
+
+                <!-- Question 21 -->
+                <article class="pregunta">
+                    <p class="enunciado">21. How could the communication department improve its messages?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p21" value="Shorter and simpler messages" required> Shorter and simpler messages</label>
+                        <label><input type="radio" name="p21" value="More visual examples"> More visual examples</label>
+                        <label><input type="radio" name="p21" value="Faster notifications"> Faster notifications</label>
+                        <label><input type="radio" name="p21" value="Other improvement"> Other improvement</label>
+                    </div>
+                    <label for="just21" class="label-justificacion">Explain your ideas to improve our messages:</label>
+                    <textarea id="just21" name="just21" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 22 -->
+                <article class="pregunta">
+                    <p class="enunciado">22. How often would you like to receive general service news?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p22" value="Weekly" required> Weekly</label>
+                        <label><input type="radio" name="p22" value="Monthly"> Monthly</label>
+                        <label><input type="radio" name="p22" value="Only urgent alerts"> Only urgent maintenance alerts</label>
+                        <label><input type="radio" name="p22" value="Never"> Never</label>
+                    </div>
+                    <label for="just22" class="label-justificacion">Justify or specify your preferred frequency:</label>
+                    <input type="text" id="just22" name="just22" placeholder="Type here...">
+                </article>
+
+                <!-- Question 23 -->
+                <article class="pregunta">
+                    <p class="enunciado">23. Did the communication department give you the information you needed immediately?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p23" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p23" value="Partially"> Partially</label>
+                        <label><input type="radio" name="p23" value="No"> No</label>
+                        <label><input type="radio" name="p23" value="Not applicable"> Not applicable</label>
+                    </div>
+                    <label for="just23" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just23" name="just23" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 24 -->
+                <article class="pregunta">
+                    <p class="enunciado">24. Would you prefer to use our service on a phone, a computer, or another device?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p24" value="Phone" required> Phone</label>
+                        <label><input type="radio" name="p24" value="Computer"> Computer</label>
+                        <label><input type="radio" name="p24" value="Another device"> Another device</label>
+                    </div>
+                    <label for="just24" class="label-justificacion">Justify your choice or specify the other device:</label>
+                    <input type="text" id="just24" name="just24" placeholder="Type here...">
+                </article>
+
+                <!-- Question 25 -->
+                <article class="pregunta">
+                    <p class="enunciado">25. Would you like to receive more information about us?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p25" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p25" value="No"> No</label>
+                    </div>
+                    <label for="just25" class="label-justificacion">Which topics or car models would you like to know more about?</label>
+                    <input type="text" id="just25" name="just25" placeholder="Type here...">
+                </article>
+
+                <!-- Question 26 -->
+                <article class="pregunta">
+                    <p class="enunciado">26. Did you have any trouble understanding any question of the form?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p26" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p26" value="No"> No</label>
+                    </div>
+                    <label for="just26" class="label-justificacion">Justify or indicate which question was difficult to understand:</label>
+                    <textarea id="just26" name="just26" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 27 -->
+                <article class="pregunta">
+                    <p class="enunciado">27. Did you find any questions too personal?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p27" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p27" value="No"> No</label>
+                    </div>
+                    <label for="just27" class="label-justificacion">Justify or explain your answer:</label>
+                    <textarea id="just27" name="just27" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 28 -->
+                <article class="pregunta">
+                    <p class="enunciado">28. How long did it take you to complete the form?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p28" value="Not much time" required> Not much time</label>
+                        <label><input type="radio" name="p28" value="A little time"> A little time</label>
+                        <label><input type="radio" name="p28" value="A lot of time"> A lot of time</label>
+                    </div>
+                    <label for="just28" class="label-justificacion">Justify or tell us approximately how many minutes it took:</label>
+                    <input type="text" id="just28" name="just28" placeholder="Type here...">
+                </article>
+
+                <!-- Question 29 -->
+                <article class="pregunta">
+                    <p class="enunciado">29. Did you get stuck or confused at any point? If so, where?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p29" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p29" value="No"> No</label>
+                    </div>
+                    <label for="just29" class="label-justificacion">If yes, explain where you got stuck or confused:</label>
+                    <textarea id="just29" name="just29" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- Question 30 -->
+                <article class="pregunta">
+                    <p class="enunciado">30. Did we solve your issue when something went wrong?</p>
+                    <div class="opciones">
+                        <label><input type="radio" name="p30" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="p30" value="No"> No</label>
+                    </div>
+                    <label for="just30" class="label-justificacion">Justify or share your final feedback:</label>
+                    <textarea id="just30" name="just30" rows="2" placeholder="Type here..."></textarea>
+                </article>
+
+                <!-- FORM BUTTONS -->
+                <div class="acciones-formulario">
+                    <button type="submit">Submit 30 Questions</button>
+                    <button type="reset" class="btn-secundario">Clear Form</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Kbyte SL</p>
+        <p>Equipo de 3 integrantes</p>
+        <p><a href="index.html">Return to Smart Factory Home</a></p>
+    </footer>
+
 </body>
 </html>

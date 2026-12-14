@@ -179,8 +179,76 @@ footer {
     text-align: center;
     padding: 20px;
 }
+/* ================= ESTILOS DEL CUESTIONARIO (cuestionario.html) ================= */
+
+.pregunta {
+    background-color: #292f39;
+    border: 1px solid #414957;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.enunciado {
+    color: #55c2e8;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.opciones label {
+    cursor: pointer;
+    background-color: #1c2028;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #343b46;
+}
+
+.opciones label:hover {
+    border-color: #ff9f43;
+}
+
+.label-justificacion {
+    display: block;
+    font-size: 0.9em;
+    color: #cccccc;
+    margin-bottom: 4px;
+}
+
+.pregunta textarea,
+.pregunta input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.acciones-formulario {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-secundario {
+    background-color: #555e6c;
+    color: #ffffff;
+}
+
+.btn-secundario:hover {
+    background-color: #6c7687;
+}
 
 @media (max-width: 600px) {
+    .opciones {
+        flex-direction: column;
+        gap: 8px;
+    }
+
     .productos {
         flex-direction: column;
     }
