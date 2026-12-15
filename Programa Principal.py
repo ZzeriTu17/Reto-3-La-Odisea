@@ -9,9 +9,16 @@ ARCHIVO_CALIDAD_str = "Reto-3-La-Odisea/calidad.json"
 ARCHIVO_VEHICULOS_str = "Reto-3-La-Odisea/vehiculos.json"
 ARCHIVO_MANTENIMIENTOS_str = "Reto-3-La-Odisea/mantenimientos.json"
 ARCHIVO_SOSTENIBILIDAD_str = "Reto-3-La-Odisea/sostenibilidad.json"
-ARCHIVO_EMPLEABILIDAD_str = "Reto-3-La-Odisea/empleabilidad.json"
 
 def fn_CargarDatos_lst(archivo_str):
+    """Carga los datos de un JSON.
+
+    Args:
+        archivo_str (str): Ruta del archivo JSON.
+
+    Returns:
+        list: Lista con los datos cargados o vacía si hay un error.
+    """
     try:
         with open(archivo_str, "r", encoding="utf-8") as fichero_file:
             datos_lst = json.load(fichero_file)
@@ -25,6 +32,16 @@ def fn_CargarDatos_lst(archivo_str):
 
 
 def fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst):
+    """Guarda los datos de producción, calidad y mantenimiento en archivos JSON.
+
+    Args:
+        produccion_lst (list): Lista de registros de producción.
+        calidad_lst (list): Lista de registros de calidad.
+        mantenimientos_lst (list): Lista de registros de mantenimiento.
+
+    Returns:
+        None: No devuelve ningún valor.
+    """
     with open(ARCHIVO_PRODUCCION_str, "w", encoding="utf-8") as fichero_file:
         json.dump(produccion_lst, fichero_file, indent=4, ensure_ascii=False)
     with open(ARCHIVO_CALIDAD_str, "w", encoding="utf-8") as fichero_file:
@@ -36,7 +53,14 @@ def fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst):
 
 
 def fn_MostrarTrabajadores_vo(trabajadores_lst):
+    """Muestra los trabajadores registrados.
 
+    Args:
+        trabajadores_lst (list): Lista de trabajadores.
+
+    Returns:
+        None: No devuelve ningún valor.
+    """
     if len(trabajadores_lst) == 0:
         print("No hay trabajadores")
         return
@@ -54,6 +78,14 @@ def fn_MostrarTrabajadores_vo(trabajadores_lst):
 
 
 def fn_MostrarEstaciones_vo(estaciones_lst):
+    """Muestra las estaciones de trabajo y sus procesos.
+
+    Args:
+        estaciones_lst (list): Lista de estaciones.
+
+    Returns:
+        None: No devuelve ningún valor.
+    """
 
     if len(estaciones_lst) == 0:
         print("No hay estaciones")
@@ -70,6 +102,14 @@ def fn_MostrarEstaciones_vo(estaciones_lst):
     return
 
 def fn_MostrarInventario_vo(inventario_lst):
+    """Muestra las piezas disponibles en el inventario.
+
+    Args:
+        inventario_lst (list): Lista de componentes del inventario.
+
+    Returns:
+        None: No devuelve ningún valor.
+    """
 
     if len(inventario_lst) == 0:
         print("No hay piezas")
@@ -87,6 +127,14 @@ def fn_MostrarInventario_vo(inventario_lst):
 
 
 def fn_RegistrarProduccion_vo(produccion_lst):
+    """Registra una operación de fabricación.
+
+    Args:
+        produccion_lst (list): Lista de registros de producción.
+
+    Returns:
+        list: Lista actualizada de registros de producción.
+    """
 
     id_produccion_int = len(produccion_lst) + 1
 
@@ -118,7 +166,14 @@ def fn_RegistrarProduccion_vo(produccion_lst):
 
 
 def fn_ControlCalidad_vo(calidad_lst):
-    
+    """Registra una inspección de calidad de una pieza.
+
+    Args:
+        calidad_lst (list): Lista de registros de calidad.
+
+    Returns:
+        list: Lista actualizada de registros de calidad.
+    """
     id_control_int = len(calidad_lst) + 1
 
     try:
@@ -148,7 +203,14 @@ def fn_ControlCalidad_vo(calidad_lst):
 
 
 def fn_GestionarVehiculos_vo(vehiculos_lst):
+    """Muestra los vehículos registrados y sus componentes.
 
+    Args:
+        vehiculos_lst (list): Lista de vehículos.
+
+    Returns:
+        None: No devuelve ningún valor.
+    """
     if len(vehiculos_lst) == 0:
         print("No hay vehiculos")
         return
@@ -163,7 +225,14 @@ def fn_GestionarVehiculos_vo(vehiculos_lst):
     return
 
 def fn_Mantenimiento_vo(mantenimientos_lst):
-    
+    """Registra un mantenimiento de una estación de trabajo.
+
+    Args:
+        mantenimientos_lst (list): Lista de registros de mantenimiento.
+
+    Returns:
+        list: Lista actualizada de registros de mantenimiento.
+    """
     id_mantenimiento_int = len(mantenimientos_lst) + 1
 
     try:
@@ -190,6 +259,60 @@ def fn_Mantenimiento_vo(mantenimientos_lst):
     print("Registro añadido")
 
     return mantenimientos_lst
+
+def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_lst, sostenibilidad_lst):
+    """Muestra las estadísticas de producción, calidad y mantenimiento.
+
+    Args:
+        vehiculos_lst (list): Lista de vehículos.
+        calidad_lst (list): Lista de inspecciones de calidad.
+        mantenimientos_lst (list): Lista de mantenimientos.
+        sostenibilidad_lst (list): Lista de datos de sostenibilidad.
+
+    Returns:
+        None: No devuelve ningún valor.
+    """
+    vehiculos_terminados_int = 0
+
+    for vehiculo_dict in vehiculos_lst:
+        if vehiculo_dict["estado"] == "Terminado":
+            vehiculos_terminados_int += 1
+
+    print("\nPRODUCCIÓN")
+    print("Vehículos registrados:", len(vehiculos_lst))
+    print("Vehículos terminados:", vehiculos_terminados_int)
+
+    piezas_defectuosas_int = 0
+
+    for calidad_dict in calidad_lst:
+        if calidad_dict["resultado"] == "Defectuosa":
+            piezas_defectuosas_int += 1
+
+    print("\nCALIDAD")
+    print("Inspecciones realizadas:", len(calidad_lst))
+    print("Piezas defectuosas:", piezas_defectuosas_int)
+
+    mantenimientos_pendientes_int = 0
+
+    for mantenimiento_dict in mantenimientos_lst:
+        if mantenimiento_dict["estado"] == "Pendiente":
+            mantenimientos_pendientes_int += 1
+
+    print("\nMANTENIMIENTO")
+    print("Mantenimientos registrados:", len(mantenimientos_lst))
+    print("Mantenimientos pendientes:", mantenimientos_pendientes_int)
+
+    print("\nSOSTENIBILIDAD")
+
+    if len(sostenibilidad_lst) == 0:
+        print("No hay datos de sostenibilidad registrados.")
+    else:
+        for sostenibilidad_dict in sostenibilidad_lst:
+            print("Consumo energético:", sostenibilidad_dict["consumo_energetico"], "kWh")
+            print("Residuos generados:", sostenibilidad_dict["residuos"], "kg")
+            print("Materiales reutilizados:", sostenibilidad_dict["materiales_reutilizados"], "kg")
+
+    return
 
 
 def fn_PreguntasEmpleabilidad_vo():
@@ -331,7 +454,11 @@ def fn_PreguntasEmpleabilidad_vo():
     return
 #==============================================
 def fn_main_():
+    """Carga los datos y ejecuta el menú principal del programa.
 
+    Returns:
+        None: No devuelve ningún valor.
+    """
     trabajadores_lst = fn_CargarDatos_lst(ARCHIVO_TRABAJADORES_str)
     estaciones_lst = fn_CargarDatos_lst(ARCHIVO_ESTACIONES_str)
     inventario_lst = fn_CargarDatos_lst(ARCHIVO_INVENTARIO_str)
@@ -340,12 +467,7 @@ def fn_main_():
     vehiculos_lst = fn_CargarDatos_lst(ARCHIVO_VEHICULOS_str)
     mantenimientos_lst = fn_CargarDatos_lst(ARCHIVO_MANTENIMIENTOS_str)
     sostenibilidad_lst = fn_CargarDatos_lst(ARCHIVO_SOSTENIBILIDAD_str)
-    preguntas_empleabilidad_lst = fn_CargarDatos_lst(ARCHIVO_EMPLEABILIDAD_str)
 
-    # estados_estaciones_set = set()
-
-    # for estacion_dict in estaciones_lst:
-    #     estados_estaciones_set.update(estacion_dict["Estado"])
     
     while True:
         print("\n|||====================|||")
@@ -385,13 +507,13 @@ def fn_main_():
             case "7":
                 mantenimientos_lst = fn_Mantenimiento_vo(mantenimientos_lst)
             case "8":
-                cowsay.ghostbusters("correr Estadísticas y sostenibilidad")
+                fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_lst, sostenibilidad_lst)
             case "9":
                 fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst)
             case "10":
                 fn_PreguntasEmpleabilidad_vo()                
             case "0":
-                cowsay.meow("Adios!")
+                cowsay.fox("Adios!")
                 break
             case _:
                 print("Introduce un número valido.")
