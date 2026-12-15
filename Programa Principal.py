@@ -162,6 +162,35 @@ def fn_GestionarVehiculos_vo(vehiculos_lst):
         )
     return
 
+def fn_Mantenimiento_vo(mantenimientos_lst):
+    
+    id_mantenimiento_int = len(mantenimientos_lst) + 1
+
+    try:
+        id_estacion_int = int(input("ID de la estación: "))
+        tipo_mantenimiento_str = input("Tipo de manteniendo: ")
+        fecha_str = input("Fecha: ")
+        descripcion_str = input("Descripción del problema: ")
+        estado_str = input("Estado (Pendiente, en proceso o solucionado): ")
+    except ValueError:
+        print("Introduce un número válido.")
+        return
+
+    mantenimiento_dict = {
+        "id_mantenimiento": id_mantenimiento_int,
+        "id_estacion": id_estacion_int,
+        "tipo_mantenimiento": tipo_mantenimiento_str,
+        "fecha": fecha_str,
+        "descripcion": descripcion_str,
+        "estado": estado_str,
+    }
+
+    mantenimientos_lst.append(mantenimiento_dict)
+
+    print("Registro añadido")
+
+    return mantenimientos_lst
+
 
 def fn_PreguntasEmpleabilidad_vo():
 
@@ -354,7 +383,7 @@ def fn_main_():
             case "6":
                 fn_GestionarVehiculos_vo(vehiculos_lst)
             case "7":
-                cowsay.fox("correr Mantenimiento de estaciones")
+                mantenimientos_lst = fn_Mantenimiento_vo(mantenimientos_lst)
             case "8":
                 cowsay.ghostbusters("correr Estadísticas y sostenibilidad")
             case "9":
