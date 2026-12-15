@@ -1,0 +1,10 @@
+[
+    {
+        "id_mantenimiento": 1,
+        "id_estacion": 101,
+        "tipo_mantenimiento": "Engrasar maquina",
+        "fecha": "15/12/2026",
+        "descripcion": "Chirria al moverse",
+        "estado": "pendiente"
+    }
+]

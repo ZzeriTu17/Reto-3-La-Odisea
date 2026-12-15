@@ -1,0 +1,10 @@
+[
+    {
+        "id_produccion": 1,
+        "id_vehiculo": 1,
+        "id_estacion": 1,
+        "id_operador": 1,
+        "proceso": "Montaje",
+        "tiempo_minutos": 60
+    }
+]

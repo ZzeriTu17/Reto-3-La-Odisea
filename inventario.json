@@ -1,0 +1,58 @@
+[
+    {
+        "id_componente": 1,
+        "nombre": "Motor",
+        "cantidad": 20,
+        "stock_minimo": 5,
+        "proveedor": "AutoParts SL"
+    },
+    {
+        "id_componente": 2,
+        "nombre": "Rueda",
+        "cantidad": 80,
+        "stock_minimo": 20,
+        "proveedor": "Ruedas Norte"
+    },
+    {
+        "id_componente": 3,
+        "nombre": "Puerta",
+        "cantidad": 30,
+        "stock_minimo": 10,
+        "proveedor": "Carrocerias Gómez"
+    },
+    {
+        "id_componente": 4,
+        "nombre": "Asiento",
+        "cantidad": 40,
+        "stock_minimo": 10,
+        "proveedor": "Interior Auto SL"
+    },
+    {
+        "id_componente": 5,
+        "nombre": "Batería",
+        "cantidad": 15,
+        "stock_minimo": 5,
+        "proveedor": "ElectroCar"
+    },
+    {
+        "id_componente": 6,
+        "nombre": "Faros",
+        "cantidad": 50,
+        "stock_minimo": 10,
+        "proveedor": "Luz Motor SL"
+    },
+    {
+        "id_componente": 7,
+        "nombre": "Parabrisas",
+        "cantidad": 25,
+        "stock_minimo": 8,
+        "proveedor": "Cristales Auto"
+    },
+    {
+        "id_componente": 8,
+        "nombre": "Volante",
+        "cantidad": 35,
+        "stock_minimo": 10,
+        "proveedor": "Interior Auto SL"
+    }
+]
