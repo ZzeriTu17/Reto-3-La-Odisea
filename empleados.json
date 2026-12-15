@@ -1,0 +1,82 @@
+[
+    {
+        "id_operador": 1,
+        "nombre": "Ane",
+        "apellidos": "Etxeberria Ruiz",
+        "puesto": "Montaje de motores",
+        "turno": "Mañana",
+        "id_estacion": 1
+    },
+    {
+        "id_operador": 2,
+        "nombre": "Iker",
+        "apellidos": "García López",
+        "puesto": "Control de calidad",
+        "turno": "Mañana",
+        "id_estacion": 2
+    },
+    {
+        "id_operador": 3,
+        "nombre": "Marta",
+        "apellidos": "Fernández Martín",
+        "puesto": "Montaje de carrocería",
+        "turno": "Tarde",
+        "id_estacion": 3
+    },
+    {
+        "id_operador": 4,
+        "nombre": "Unai",
+        "apellidos": "Aguirre Sánchez",
+        "puesto": "Instalación eléctrica",
+        "turno": "Tarde",
+        "id_estacion": 4
+    },
+    {
+        "id_operador": 5,
+        "nombre": "Leire",
+        "apellidos": "Gómez Pérez",
+        "puesto": "Almacén",
+        "turno": "Noche",
+        "id_estacion": 5
+    },
+    {
+        "id_operador": 6,
+        "nombre": "Jon",
+        "apellidos": "Martínez Díaz",
+        "puesto": "Montaje de ruedas",
+        "turno": "Mañana",
+        "id_estacion": 6
+    },
+    {
+        "id_operador": 7,
+        "nombre": "Nerea",
+        "apellidos": "López Fernández",
+        "puesto": "Pintura",
+        "turno": "Tarde",
+        "id_estacion": 7
+    },
+    {
+        "id_operador": 8,
+        "nombre": "Aitor",
+        "apellidos": "Sánchez Moreno",
+        "puesto": "Mantenimiento",
+        "turno": "Noche",
+        "id_estacion": 8
+    },
+    {
+        "id_operador": 9,
+        "nombre": "Maialen",
+        "apellidos": "Ruiz García",
+        "puesto": "Ensamblaje final",
+        "turno": "Mañana",
+        "id_estacion": 9
+    },
+    {
+        "id_operador": 10,
+        "nombre": "Ander",
+        "apellidos": "Pérez Alonso",
+        "puesto": "Supervisión de producción",
+        "turno": "Tarde",
+        "id_estacion": 10
+    }
+]

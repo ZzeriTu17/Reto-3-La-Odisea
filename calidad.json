@@ -1,0 +1,10 @@
+[
+    {
+        "id_control": 1,
+        "id_componente": 67,
+        "id_vehiculo": 69,
+        "id_operador": 33,
+        "resultado": "No ha pasado",
+        "descripcion_defecto": "Fision nuclear dentro"
+    }
+]

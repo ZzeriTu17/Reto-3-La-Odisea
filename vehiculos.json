@@ -1,0 +1,54 @@
+[
+    {
+        "id_vehiculo": 1,
+        "modelo": "Kbyte Urban",
+        "estado": "En fabricación",
+        "componentes_montados": [
+            "Chasis",
+            "Motor",
+            "Ruedas"
+        ]
+    },
+    {
+        "id_vehiculo": 2,
+        "modelo": "Kbyte Sport",
+        "estado": "En fabricación",
+        "componentes_montados": [
+            "Chasis",
+            "Motor"
+        ]
+    },
+    {
+        "id_vehiculo": 3,
+        "modelo": "Kbyte Family",
+        "estado": "Terminado",
+        "componentes_montados": [
+            "Chasis",
+            "Motor",
+            "Ruedas",
+            "Puertas",
+            "Asientos",
+            "Batería",
+            "Faros",
+            "Parabrisas",
+            "Volante"
+        ]
+    },
+    {
+        "id_vehiculo": 4,
+        "modelo": "Kbyte Urban",
+        "estado": "Pendiente de fabricación",
+        "componentes_montados": []
+    },
+    {
+        "id_vehiculo": 5,
+        "modelo": "Leopard 2A8 - Trophy",
+        "estado": "En fabricación",
+        "componentes_montados": [
+            "Chasis",
+            "Motor",
+            "Ruedas",
+            "Puertas"
+        ]
+    }
+]

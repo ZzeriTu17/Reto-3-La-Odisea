@@ -1,0 +1,58 @@
+[
+    {
+        "id_estacion": 1,
+        "nombre": "Recepción de componentes",
+        "estado": "Operativa",
+        "proceso": "Recibir las piezas.",
+        "instrucciones": "Contar las piezas y comprobar que están en buen estado."
+    },
+    {
+        "id_estacion": 2,
+        "nombre": "Fabricación de chasis",
+        "estado": "Operativa",
+        "proceso": "Fabricar la base del vehículo.",
+        "instrucciones": "Unir las piezas y comprobar que el chasis está bien montado."
+    },
+    {
+        "id_estacion": 3,
+        "nombre": "Montaje de motores",
+        "estado": "Operativa",
+        "proceso": "Colocar el motor en el vehículo.",
+        "instrucciones": "Instalar el motor y comprobar que está bien conectado."
+    },
+    {
+        "id_estacion": 4,
+        "nombre": "Montaje de carrocería",
+        "estado": "Funcionamiento precario",
+        "proceso": "Montar la carrocería del vehículo.",
+        "instrucciones": "Colocar las piezas de la carrocería y comprobar que están bien sujetas."
+    },
+    {
+        "id_estacion": 5,
+        "nombre": "Instalación eléctrica",
+        "estado": "Operativa",
+        "proceso": "Instalar los cables y sistemas eléctricos.",
+        "instrucciones": "Conectar los cables y comprobar que funcionan."
+    },
+    {
+        "id_estacion": 6,
+        "nombre": "Acabados interiores",
+        "estado": "Operativa",
+        "proceso": "Montar los elementos del interior.",
+        "instrucciones": "Colocar los asientos, el salpicadero y otros elementos."
+    },
+    {
+        "id_estacion": 7,
+        "nombre": "Pintura",
+        "estado": "Fuera de línea",
+        "proceso": "Pintar el vehículo.",
+        "instrucciones": "Preparar la superficie y aplicar la pintura."
+    },
+    {
+        "id_estacion": 8,
+        "nombre": "Control final de calidad",
+        "estado": "Operativa",
+        "proceso": "Revisar el vehículo terminado.",
+        "instrucciones": "Comprobar que todas las piezas están bien colocadas y que el vehículo funciona."
+    }
+]
