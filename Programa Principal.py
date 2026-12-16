@@ -146,7 +146,7 @@ def fn_RegistrarProduccion_vo(produccion_lst):
         tiempo_minutos_int = int(input("Tiempo del proceso en minutos: "))
     except ValueError:
         print("Introduce un número válido.")
-        return
+        return produccion_lst
 
     produccion_dict = {
         "id_produccion": id_produccion_int,
@@ -184,7 +184,7 @@ def fn_ControlCalidad_vo(calidad_lst):
         descripcion_defecto_str = input("Que defecto tiene (si lo hay): ")
     except ValueError:
         print("Introduce un número válido.")
-        return
+        return calidad_lst
 
     calidad_dict = {
         "id_control": id_control_int,
@@ -243,7 +243,7 @@ def fn_Mantenimiento_vo(mantenimientos_lst):
         estado_str = input("Estado (Pendiente, en proceso o solucionado): ")
     except ValueError:
         print("Introduce un número válido.")
-        return
+        return mantenimientos_lst
 
     mantenimiento_dict = {
         "id_mantenimiento": id_mantenimiento_int,
@@ -260,18 +260,23 @@ def fn_Mantenimiento_vo(mantenimientos_lst):
 
     return mantenimientos_lst
 
-def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_lst, sostenibilidad_lst):
-    """Muestra las estadísticas de producción, calidad y mantenimiento.
+
+def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_lst, sostenibilidad_lst, produccion_lst, trabajadores_lst, estaciones_lst):
+    """Muestra estadísticas y relaciona datos de diferentes archivos JSON.
 
     Args:
         vehiculos_lst (list): Lista de vehículos.
         calidad_lst (list): Lista de inspecciones de calidad.
         mantenimientos_lst (list): Lista de mantenimientos.
         sostenibilidad_lst (list): Lista de datos de sostenibilidad.
+        produccion_lst (list): Lista de registros de producción.
+        trabajadores_lst (list): Lista de trabajadores.
+        estaciones_lst (list): Lista de estaciones.
 
     Returns:
         None: No devuelve ningún valor.
     """
+
     vehiculos_terminados_int = 0
 
     for vehiculo_dict in vehiculos_lst:
@@ -281,6 +286,33 @@ def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_
     print("\nPRODUCCIÓN")
     print("Vehículos registrados:", len(vehiculos_lst))
     print("Vehículos terminados:", vehiculos_terminados_int)
+    print("Operaciones registradas:", len(produccion_lst))
+
+    print("\nDETALLE DE PRODUCCIÓN")
+
+    for produccion_dict in produccion_lst:
+        modelo_str = "No encontrado"
+        trabajador_str = "No encontrado"
+        estacion_str = "No encontrada"
+
+        for vehiculo_dict in vehiculos_lst:
+            if produccion_dict["id_vehiculo"] == vehiculo_dict["id_vehiculo"]:
+                modelo_str = vehiculo_dict["modelo"]
+
+        for trabajador_dict in trabajadores_lst:
+            if produccion_dict["id_operador"] == trabajador_dict["id_operador"]:
+                trabajador_str = trabajador_dict["nombre"] + " " + trabajador_dict["apellidos"]
+
+        for estacion_dict in estaciones_lst:
+            if produccion_dict["id_estacion"] == estacion_dict["id_estacion"]:
+                estacion_str = estacion_dict["nombre"]
+
+        print("Vehículo:", modelo_str)
+        print("Trabajador:", trabajador_str)
+        print("Estación:", estacion_str)
+        print("Proceso:", produccion_dict["proceso"])
+        print("Tiempo:", produccion_dict["tiempo_minutos"], "minutos")
+        print("-----------------------------")
 
     piezas_defectuosas_int = 0
 
@@ -292,6 +324,20 @@ def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_
     print("Inspecciones realizadas:", len(calidad_lst))
     print("Piezas defectuosas:", piezas_defectuosas_int)
 
+    print("\nDETALLE DE INSPECCIONES")
+
+    for calidad_dict in calidad_lst:
+        modelo_str = "No encontrado"
+
+        for vehiculo_dict in vehiculos_lst:
+            if calidad_dict["id_vehiculo"] == vehiculo_dict["id_vehiculo"]:
+                modelo_str = vehiculo_dict["modelo"]
+
+        print("Pieza:", calidad_dict["id_componente"])
+        print("Vehículo:", modelo_str)
+        print("Resultado:", calidad_dict["resultado"])
+        print("-----------------------------")
+
     mantenimientos_pendientes_int = 0
 
     for mantenimiento_dict in mantenimientos_lst:
@@ -301,6 +347,21 @@ def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_
     print("\nMANTENIMIENTO")
     print("Mantenimientos registrados:", len(mantenimientos_lst))
     print("Mantenimientos pendientes:", mantenimientos_pendientes_int)
+
+    print("\nDETALLE DE MANTENIMIENTOS")
+
+    for mantenimiento_dict in mantenimientos_lst:
+        nombre_estacion_str = "No encontrada"
+
+        for estacion_dict in estaciones_lst:
+            if mantenimiento_dict["id_estacion"] == estacion_dict["id_estacion"]:
+                nombre_estacion_str = estacion_dict["nombre"]
+
+        print("Estación:", nombre_estacion_str)
+        print("Tipo:", mantenimiento_dict["tipo_mantenimiento"])
+        print("Descripción:", mantenimiento_dict["descripcion"])
+        print("Estado:", mantenimiento_dict["estado"])
+        print("-----------------------------")
 
     print("\nSOSTENIBILIDAD")
 
@@ -315,143 +376,135 @@ def fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_
     return
 
 
-def fn_PreguntasEmpleabilidad_vo():
 
-    """
-    Prints con las preguntas (1. / 2. / etc.) 
-    Prints con las respuestas (a,b,c) 
+def fn_QuizEmpleabilidad_vo():
+    """Realiza un quiz sobre empleabilidad y muestra la puntuación final.
 
-    Crear if/else con un contador que añada cada pregunta correcta 1 punto 
-    
-    Mostrarle al usuario su nota
-    
-    (Mostrar: "aprobado o suspendido")
+    Returns:
+        None: No devuelve ningún valor.
     """
     contador_int = 0
 
+    print("\n================================")
+    print("       QUIZ DE EMPLEABILIDAD")
+    print("================================")
+    print("Responde a las siguientes 6 preguntas.")
+    print("Cada respuesta correcta suma 1 punto.\n")
 
-    print("1. ¿Cuál es el orden ascendente correcto de los órganos jurisdiccionales laborales?\n") 
+    print("1. ¿Cuál es el orden ascendente correcto de los órganos jurisdiccionales laborales?\n")
+    print("a. Inspección de trabajo --> Juzgado de lo social --> Tribunal Constitucional")
+    print("b. Juzgado de lo Social --> Tribunal Superior de Justicia --> Audiencia Nacional --> Tribunal Supremo")
+    print("c. Juzgado de Primera Instancia --> Audiencia Provincial --> Tribunal Supremo")
 
-    print("a. Inspección de trabajo --> Juzgado de lo social --> Tribunal Constitucional\n") 
+    respuesta1_str = input("Seleccione la respuesta: ").lower()
 
-    print("b. Juzgado de lo Social --> Tribunal Supremo de Justicia --> Audiencia Nacional --> Tribunal Supremo\n") #CORRECTA
-
-    print("c. Juzgado de Primera Instancia --> Audiencia Provincial --> Tribunal Supremo\n\n") 
-
-    respuesta1 = str(input("Seleccione la respuesta correcta: "))
-
-    if respuesta1 == "b":
-        print("Respuesta correcta.")
-        contador_int = contador_int + 1
-
-    else:
-        print("Respuesta incorrecta.")
-
-
-    print("2. ¿Cuál de los siguientes derechos laborales tiene la consideración de derecho fundamental derivado de la Constitución y goza de protección reforzada?\n") 
-
-    print("a. La libre sindicación, el derecho de huelga y el derecho de reunión.\n") #CORRECTA
-
-    print("b. El derecho a la ocupación efectiva y a la promoción profesional.\n")
-
-    print("c. El derecho a la desconexión digital.\n\n")
-
-    respuesta2 = str(input("Seleccione la respuesta correcta: "))
-
-    if respuesta2 == "a":
-        print("Respuesta correcta.")
-        contador_int = contador_int + 1
-
-    else:
-        print("Respuesta incorrecta.")
+    match respuesta1_str:
+        case "b":
+            print("Respuesta correcta.")
+            contador_int += 1
+        case "a" | "c":
+            print("Respuesta incorrecta.")
+        case _:
+            print("Respuesta no válida.")
 
 
+    print("\n2. ¿Cuál de los siguientes derechos laborales es un derecho fundamental?\n")
+    print("a. La libre sindicación y el derecho de huelga.")
+    print("b. El derecho a la ocupación efectiva.")
+    print("c. El derecho a la desconexión digital.")
+
+    respuesta2_str = input("Seleccione la respuesta: ").lower()
+
+    match respuesta2_str:
+        case "a":
+            print("Respuesta correcta.")
+            contador_int += 1
+        case "b" | "c":
+            print("Respuesta incorrecta.")
+        case _:
+            print("Respuesta no válida.")
 
 
-    print("3. ¿Qué contratos de trabajo son los únicos que pueden celebrarse válidamente de forma verbal según el art. 8 ET?\n")
+    print("\n3. ¿Qué contratos pueden celebrarse válidamente de forma verbal según el Estatuto de los Trabajadores?\n")
+    print("a. El contrato fijo discontinuo y el contrato de sustitución.")
+    print("b. El contrato indefinido ordinario y el contrato por circunstancias de la producción a tiempo completo inferior a 4 semanas.")
+    print("c. Todos los contratos cuyo salario no supere el SMI.")
 
-    print("a. El contrato fijo discontinuo y el contrato de sustitución.\n")
+    respuesta3_str = input("Seleccione la respuesta: ").lower()
 
-    print("b. El contrato indefinido ordinario y el contrato por circunstancias de la producción a tiempo completo con duración inferior a 4 semanas.\n") #CORRECTA
-
-    print("c. Todos los contratos cuyo salario no supere el SMI.\n\n")
-
-    respuesta3 = str(input("Seleccione la respuesta correcta: "))
-
-    if respuesta3 == "b":
-        print("Respuesta correcta.")
-        contador_int = contador_int + 1
-    
-    else:
-        print("Respuesta incorrecta.")
-        
+    match respuesta3_str:
+        case "b":
+            print("Respuesta correcta.")
+            contador_int += 1
+        case "a" | "c":
+            print("Respuesta incorrecta.")
+        case _:
+            print("Respuesta no válida.")
 
 
+    print("\n4. ¿Qué porcentaje máximo de jornada efectiva se permite en un contrato de formación en alternancia?\n")
+    print("a. 65% el primer año y 85% el segundo.")
+    print("b. 75% el primer año y 80% el segundo.")
+    print("c. 80% el primer año y 90% el segundo.")
+
+    respuesta4_str = input("Seleccione la respuesta: ").lower()
+
+    match respuesta4_str:
+        case "a":
+            print("Respuesta correcta.")
+            contador_int += 1
+        case "b" | "c":
+            print("Respuesta incorrecta.")
+        case _:
+            print("Respuesta no válida.")
 
 
-    print("4. Si un joven firma un contrato de formación en alternancia de 2 años, cuál es el porcentaje máximo de jornada de trabajo efectivo que puede realizar el primer y segundo año?\n")
+    print("\n5. ¿En qué supuesto puede embargarse la cuantía correspondiente al SMI?\n")
+    print("a. Para pagar deudas tributarias.")
+    print("b. Para pagar pensiones alimenticias de los hijos o del cónyuge.")
+    print("c. Para pagar préstamos hipotecarios.")
 
-    print("a. Máximo 65/100 de la jornada el primer año y 85/100 el segundo año.\n") #CORRECTA
+    respuesta5_str = input("Seleccione la respuesta: ").lower()
 
-    print("b. Máximo 75/100 el primer año y 80/100 el segundo.\n")
-
-    print("c. Máximo 80/100 el primero y 90/100 el segundo año.\n\n")
-
-    respuesta4 = str(input("Seleccione la respuesta correcta: "))
-
-    if respuesta4 == "a":
-        print("Respuesta correcta.")
-        contador_int = contador_int + 1
-        
-    else:
-        print("Respuesta incorrecta.")
-
+    match respuesta5_str:
+        case "b":
+            print("Respuesta correcta.")
+            contador_int += 1
+        case "a" | "c":
+            print("Respuesta incorrecta.")
+        case _:
+            print("Respuesta no válida.")
 
 
+    print("\n6. ¿Cuántos días naturales se liquidan en la nómina de un trabajador con remuneración mensual?\n")
+    print("a. 30 días naturales en todos los meses.")
+    print("b. Los días que tenga cada mes.")
+    print("c. Siempre 31 días.")
 
-    print("5. ¿En qué único supuesto puede embargarse la cuantía correspondiente al SMI?\n")
+    respuesta6_str = input("Seleccione la respuesta: ").lower()
 
-    print("a. Para pagar deudas tributarias con Hacienda o multas de tráfico.\n")
-
-    print("b. Para pagar pensiones alimenticias de los hijos o del cónyuge en separaciones o divorcios.\n") #CORRECTA
-
-    print("c. Para saldar préstamos hipotecarios impagados.\n\n")
-
-    respuesta5 = str(input("Seleccione la respuesta correcta: "))
-
-    if respuesta5 == "b":
-        print("Respuesta correcta.")
-        contador_int = contador_int + 1
-        
-    else:
-        print("Respuesta incorrecta.")
+    match respuesta6_str:
+        case "a":
+            print("Respuesta correcta.")
+            contador_int += 1
+        case "b" | "c":
+            print("Respuesta incorrecta.")
+        case _:
+            print("Respuesta no válida.")
 
 
+    print("\n================================")
+    print("          RESULTADO")
+    print("================================")
+    print("Respuestas correctas:", contador_int, "/ 6")
 
-    print("6. ¿Cuántos días naturales se liquidan en la nómina de un trabajador de remuneración mensual y cuándo no es necesario que el trabajador firme la nómina?\n")
-
-    print("a. 30 días naturales, en todos los meses. No requiere firma cuando el salario abona mediante transferencia bancaria.\n") #CORRECTA
-
-    print("b. Se liquidan 30 días naturales y solo se deja de firmar si se paga en efectivo.\n")
-
-    print("c. Se deben liquidar los días del mes (28, 30, 31), y se debe firmar siempre aunque sea por transferencia bancaria.\n\n")
-
-    respuesta6 = str(input("Seleccione la respuesta correcta: "))
-
-    if respuesta6 == "a":
-        print("Respuesta correcta.")
-        contador_int = contador_int + 1
-        
-    else:
-        print("Respuesta incorrecta.")
-    
     if contador_int >= 3:
-        print("Cuestionario aprobado. Tu nota es: ", contador_int , "/ 6")
-
+        print("¡Enhorabuena! Has aprobado el quiz.")
     else:
-        print("Cuestionario suspendido. Tu nota es: ", contador_int , "/ 6")
+        print("No has aprobado. ¡Sigue practicando!")
 
     return
+
 #==============================================
 def fn_main_():
     """Carga los datos y ejecuta el menú principal del programa.
@@ -482,7 +535,7 @@ def fn_main_():
         print("7. Mantenimiento de estaciones") # Mantenimiento, Estacion_trabajo
         print("8. Estadísticas y sostenibilidad")
         print("9. Guardar y cargar")
-        print("10. Juego de empleabilidad")
+        print("10. Quiz de empleabilidad")
         print("0. Salir")
 
         try:
@@ -507,11 +560,19 @@ def fn_main_():
             case "7":
                 mantenimientos_lst = fn_Mantenimiento_vo(mantenimientos_lst)
             case "8":
-                fn_EstadisticasSostenibilidad_vo(vehiculos_lst, calidad_lst, mantenimientos_lst, sostenibilidad_lst)
+                fn_EstadisticasSostenibilidad_vo(
+                    vehiculos_lst,
+                    calidad_lst,
+                    mantenimientos_lst,
+                    sostenibilidad_lst,
+                    produccion_lst,
+                    trabajadores_lst,
+                    estaciones_lst
+                )
             case "9":
                 fn_GuardarDatos_vo(produccion_lst, calidad_lst, mantenimientos_lst)
             case "10":
-                fn_PreguntasEmpleabilidad_vo()                
+                fn_QuizEmpleabilidad_vo()               
             case "0":
                 cowsay.fox("Adios!")
                 break
