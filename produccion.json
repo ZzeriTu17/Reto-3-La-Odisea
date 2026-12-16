@@ -6,5 +6,13 @@
         "id_operador": 1,
         "proceso": "Montaje",
         "tiempo_minutos": 60
+    },
+    {
+        "id_produccion": 2,
+        "id_vehiculo": 12,
+        "id_estacion": 14,
+        "id_operador": 560,
+        "proceso": "montar",
+        "tiempo_minutos": 60
     }
 ]
