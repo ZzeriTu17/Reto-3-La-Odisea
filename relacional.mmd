@@ -1,0 +1,222 @@
+erDiagram
+    PROYECTO {
+        int id_proyecto PK
+        varchar codigo_proyecto UK
+        varchar nombre_proyecto
+        varchar marca_cliente
+    }
+
+    FABRICA {
+        int id_fabrica PK
+        varchar nombre
+        varchar pais
+        varchar ciudad
+        varchar zona_horaria
+    }
+
+    PROYECTO_FABRICA {
+        int id_proyecto PK,FK
+        int id_fabrica PK,FK
+    }
+
+    ESTACION_TRABAJO {
+        int id_estacion PK
+        varchar codigo_estacion UK
+        varchar nombre
+        int orden_linea
+        varchar estado
+        int id_fabrica FK
+    }
+
+    OPERADOR {
+        int id_operador PK
+        varchar dni UK
+        varchar codigo_empleado UK
+        varchar nombre
+        varchar apellidos
+        varchar cualificacion
+        int id_fabrica FK
+    }
+
+    TURNO {
+        int id_turno PK
+        varchar nombre
+        time hora_inicio
+        time hora_fin
+    }
+
+    ASIGNACION_TURNO {
+        int id_operador PK,FK
+        int id_estacion PK,FK
+        int id_turno PK,FK
+        date fecha_inicio_asig PK
+        date fecha_fin_asig
+    }
+
+    PLAN_MANTENIMIENTO {
+        int id_plan PK
+        varchar descripcion
+        int periodicidad_dias
+        int id_estacion FK
+    }
+
+    INTERVENCION_MANTENIMIENTO {
+        int id_intervencion PK
+        varchar tipo_intervencion
+        datetime fecha_inicio
+        datetime fecha_fin
+        text observaciones
+        int id_estacion FK
+        int id_plan FK
+        int id_operador FK
+    }
+
+    PROCESO {
+        int id_proceso PK
+        varchar codigo_proceso UK
+        varchar nombre
+        int tiempo_estandar_seg
+        int id_estacion FK
+    }
+
+    FASE {
+        int id_fase PK
+        int numero_orden
+        varchar nombre
+        text instrucciones
+        int id_proceso FK
+    }
+
+    PROVEEDOR {
+        int id_proveedor PK
+        varchar cif UK
+        varchar nombre
+        varchar pais
+        varchar contacto
+    }
+
+    TIPO_COMPONENTE {
+        int id_tipo_componente PK
+        varchar referencia UK
+        varchar nombre
+    }
+
+    PROCESO_TIPO_COMPONENTE {
+        int id_proceso PK,FK
+        int id_tipo_componente PK,FK
+    }
+
+    PROVEEDOR_TIPO_COMPONENTE {
+        int id_proveedor PK,FK
+        int id_tipo_componente PK,FK
+    }
+
+    MODELO_VEHICULO {
+        int id_modelo PK
+        varchar codigo_modelo UK
+        varchar nombre_comercial
+        varchar tipo_motorizacion
+        int id_proyecto FK
+    }
+
+    VEHICULO {
+        int id_vehiculo PK
+        varchar vin UK
+        datetime fecha_ensamblaje
+        int id_fabrica FK
+        int id_modelo FK
+    }
+
+    COMPONENTE_UNIDAD {
+        int id_componente_unidad PK
+        varchar codigo_marcaje UK
+        varchar numero_lote
+        varchar estado_pieza
+        varchar origen_datos
+        int id_fabrica FK
+        int id_tipo_componente FK
+        int id_vehiculo FK
+        datetime fecha_montaje
+    }
+
+    REGISTRO_PRODUCCION {
+        int id_registro PK
+        datetime fecha_inicio
+        datetime fecha_fin
+        int id_componente_unidad FK
+        int id_proceso FK
+        int id_operador FK
+        int id_turno FK
+    }
+
+    PRUEBA_APTITUD {
+        int id_prueba PK
+        varchar nombre_prueba
+        varchar unidad_medida
+        decimal tolerancia_min
+        decimal tolerancia_max
+        int id_tipo_componente FK
+    }
+
+    CONTROL_CALIDAD {
+        int id_control PK
+        decimal valor_medido
+        varchar resultado
+        datetime fecha_inspeccion
+        int id_prueba FK
+        int id_registro FK
+    }
+
+    DEFECTO {
+        int id_defecto PK
+        varchar codigo_defecto UK
+        varchar descripcion
+        varchar gravedad
+    }
+
+    CONTROL_CALIDAD_DEFECTO {
+        int id_control PK,FK
+        int id_defecto PK,FK
+    }
+
+    PROYECTO ||--|{ PROYECTO_FABRICA : "opera_en"
+    FABRICA ||--o{ PROYECTO_FABRICA : "aloja"
+    PROYECTO ||--|{ MODELO_VEHICULO : "encarga"
+
+    FABRICA ||--o{ ESTACION_TRABAJO : "tiene"
+    FABRICA ||--o{ OPERADOR : "emplea"
+    FABRICA ||--o{ VEHICULO : "fabrica"
+    FABRICA ||--o{ COMPONENTE_UNIDAD : "almacena"
+
+    OPERADOR ||--o{ ASIGNACION_TURNO : "asigna"
+    ESTACION_TRABAJO ||--o{ ASIGNACION_TURNO : "recibe"
+    TURNO ||--o{ ASIGNACION_TURNO : "enmarca"
+
+    ESTACION_TRABAJO ||--o{ PLAN_MANTENIMIENTO : "tiene_plan"
+    ESTACION_TRABAJO ||--o{ INTERVENCION_MANTENIMIENTO : "sufre"
+    PLAN_MANTENIMIENTO |o--o{ INTERVENCION_MANTENIMIENTO : "origina"
+    OPERADOR ||--o{ INTERVENCION_MANTENIMIENTO : "realiza_tecnico"
+
+    ESTACION_TRABAJO ||--o{ PROCESO : "ejecuta"
+    PROCESO ||--|{ FASE : "se_divide_en"
+    PROCESO ||--o{ PROCESO_TIPO_COMPONENTE : "configura"
+    TIPO_COMPONENTE ||--|{ PROCESO_TIPO_COMPONENTE : "configurado_en"
+
+    PROVEEDOR ||--o{ PROVEEDOR_TIPO_COMPONENTE : "suministra"
+    TIPO_COMPONENTE ||--|{ PROVEEDOR_TIPO_COMPONENTE : "suministrado_por"
+    TIPO_COMPONENTE ||--o{ COMPONENTE_UNIDAD : "instancia"
+
+    MODELO_VEHICULO ||--o{ VEHICULO : "define"
+    VEHICULO |o--o{ COMPONENTE_UNIDAD : "incorpora"
+
+    COMPONENTE_UNIDAD ||--o{ REGISTRO_PRODUCCION : "pasa_por"
+    PROCESO ||--o{ REGISTRO_PRODUCCION : "define"
+    OPERADOR ||--o{ REGISTRO_PRODUCCION : "realiza"
+    TURNO ||--o{ REGISTRO_PRODUCCION : "enmarca"
+
+    TIPO_COMPONENTE ||--|{ PRUEBA_APTITUD : "define_prueba"
+    PRUEBA_APTITUD ||--o{ CONTROL_CALIDAD : "evalua_prueba"
+    REGISTRO_PRODUCCION ||--o{ CONTROL_CALIDAD : "evalua"
+
+    CONTROL_CALIDAD ||--o{ CONTROL_CALIDAD_DEFECTO : "detecta"
+    DEFECTO ||--o{ CONTROL_CALIDAD_DEFECTO : "detectado_en"
