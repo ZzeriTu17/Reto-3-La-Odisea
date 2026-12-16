@@ -1,0 +1,266 @@
+flowchart LR
+    Proyecto["Proyecto"]
+    id_proyecto(["<u>id_proyecto</u>"])
+    codigo_proyecto(["codigo_proyecto"])
+    nombre_proyecto(["nombre_proyecto"])
+    marca_cliente(["marca_cliente"])
+    Proyecto --- id_proyecto
+    Proyecto --- codigo_proyecto
+    Proyecto --- nombre_proyecto
+    Proyecto --- marca_cliente
+
+    Fabrica["Fabrica"]
+    id_fabrica(["<u>id_fabrica</u>"])
+    nombre_fab(["nombre"])
+    pais_fab(["pais"])
+    ciudad_fab(["ciudad"])
+    zona_horaria(["zona_horaria"])
+    Fabrica --- id_fabrica
+    Fabrica --- nombre_fab
+    Fabrica --- pais_fab
+    Fabrica --- ciudad_fab
+    Fabrica --- zona_horaria
+
+    Estacion_trabajo["Estacion de trabajo"]
+    id_estacion(["<u>id_estacion</u>"])
+    codigo_estacion(["codigo_estacion"])
+    nombre_est(["nombre"])
+    orden_linea(["orden_linea"])
+    estado_est(["estado"])
+    Estacion_trabajo --- id_estacion
+    Estacion_trabajo --- codigo_estacion
+    Estacion_trabajo --- nombre_est
+    Estacion_trabajo --- orden_linea
+    Estacion_trabajo --- estado_est
+
+    Operador["Operador"]
+    id_operador(["<u>id_operador</u>"])
+    dni_op(["dni"])
+    codigo_empleado(["codigo_empleado"])
+    nombre_op(["nombre"])
+    apellidos_op(["apellidos"])
+    cualificacion_op(["cualificacion"])
+    Operador --- id_operador
+    Operador --- dni_op
+    Operador --- codigo_empleado
+    Operador --- nombre_op
+    Operador --- apellidos_op
+    Operador --- cualificacion_op
+
+    Turno["Turno"]
+    id_turno(["<u>id_turno</u>"])
+    nombre_turno(["nombre"])
+    hora_inicio_turno(["hora_inicio"])
+    hora_fin_turno(["hora_fin"])
+    Turno --- id_turno
+    Turno --- nombre_turno
+    Turno --- hora_inicio_turno
+    Turno --- hora_fin_turno
+
+    Plan_mantenimiento["Plan de mantenimiento"]
+    id_plan(["<u>id_plan</u>"])
+    descripcion_plan(["descripcion"])
+    periodicidad_dias(["periodicidad_dias"])
+    Plan_mantenimiento --- id_plan
+    Plan_mantenimiento --- descripcion_plan
+    Plan_mantenimiento --- periodicidad_dias
+
+    Intervencion_mantenimiento["Intervencion mantenimiento"]
+    id_intervencion(["<u>id_intervencion</u>"])
+    tipo_intervencion(["tipo_intervencion"])
+    fecha_inicio_int(["fecha_inicio"])
+    fecha_fin_int(["fecha_fin"])
+    observaciones_int(["observaciones"])
+    Intervencion_mantenimiento --- id_intervencion
+    Intervencion_mantenimiento --- tipo_intervencion
+    Intervencion_mantenimiento --- fecha_inicio_int
+    Intervencion_mantenimiento --- fecha_fin_int
+    Intervencion_mantenimiento --- observaciones_int
+
+    Proceso["Proceso"]
+    id_proceso(["<u>id_proceso</u>"])
+    codigo_proceso(["codigo_proceso"])
+    nombre_proc(["nombre"])
+    tiempo_estandar_seg(["tiempo_estandar_seg"])
+    Proceso --- id_proceso
+    Proceso --- codigo_proceso
+    Proceso --- nombre_proc
+    Proceso --- tiempo_estandar_seg
+
+    Fase["Fase"]
+    id_fase(["<u>id_fase</u>"])
+    numero_orden_fase(["numero_orden"])
+    nombre_fase(["nombre"])
+    instrucciones_fase(["instrucciones"])
+    Fase --- id_fase
+    Fase --- numero_orden_fase
+    Fase --- nombre_fase
+    Fase --- instrucciones_fase
+
+    Proveedor["Proveedor"]
+    id_proveedor(["<u>id_proveedor</u>"])
+    cif_prov(["cif"])
+    nombre_prov(["nombre"])
+    pais_prov(["pais"])
+    contacto_prov(["contacto"])
+    Proveedor --- id_proveedor
+    Proveedor --- cif_prov
+    Proveedor --- nombre_prov
+    Proveedor --- pais_prov
+    Proveedor --- contacto_prov
+
+    Tipo_componente["Tipo de componente"]
+    id_tipo_componente(["<u>id_tipo_componente</u>"])
+    referencia_comp(["referencia"])
+    nombre_tipo_comp(["nombre"])
+    Tipo_componente --- id_tipo_componente
+    Tipo_componente --- referencia_comp
+    Tipo_componente --- nombre_tipo_comp
+
+    Componente_unidad["Componente unidad"]
+    id_componente_unidad(["<u>id_componente_unidad</u>"])
+    codigo_marcaje(["codigo_marcaje"])
+    numero_lote(["numero_lote"])
+    estado_pieza(["estado_pieza"])
+    origen_datos(["origen_datos"])
+    Componente_unidad --- id_componente_unidad
+    Componente_unidad --- codigo_marcaje
+    Componente_unidad --- numero_lote
+    Componente_unidad --- estado_pieza
+    Componente_unidad --- origen_datos
+
+    Modelo_vehiculo["Modelo de vehiculo"]
+    id_modelo(["<u>id_modelo</u>"])
+    codigo_modelo(["codigo_modelo"])
+    nombre_comercial(["nombre_comercial"])
+    tipo_motorizacion(["tipo_motorizacion"])
+    Modelo_vehiculo --- id_modelo
+    Modelo_vehiculo --- codigo_modelo
+    Modelo_vehiculo --- nombre_comercial
+    Modelo_vehiculo --- tipo_motorizacion
+
+    Vehiculo["Vehiculo"]
+    id_vehiculo(["<u>id_vehiculo</u>"])
+    vin(["vin"])
+    fecha_ensamblaje(["fecha_ensamblaje"])
+    Vehiculo --- id_vehiculo
+    Vehiculo --- vin
+    Vehiculo --- fecha_ensamblaje
+
+    Registro_produccion["Registro de produccion"]
+    id_registro(["<u>id_registro</u>"])
+    fecha_inicio_reg(["fecha_inicio"])
+    fecha_fin_reg(["fecha_fin"])
+    Registro_produccion --- id_registro
+    Registro_produccion --- fecha_inicio_reg
+    Registro_produccion --- fecha_fin_reg
+
+    Prueba_aptitud["Prueba de aptitud"]
+    id_prueba(["<u>id_prueba</u>"])
+    nombre_prueba(["nombre_prueba"])
+    unidad_medida(["unidad_medida"])
+    tolerancia_min(["tolerancia_min"])
+    tolerancia_max(["tolerancia_max"])
+    Prueba_aptitud --- id_prueba
+    Prueba_aptitud --- nombre_prueba
+    Prueba_aptitud --- unidad_medida
+    Prueba_aptitud --- tolerancia_min
+    Prueba_aptitud --- tolerancia_max
+
+    Control_calidad["Control de calidad"]
+    id_control(["<u>id_control</u>"])
+    valor_medido(["valor_medido"])
+    resultado_cal(["resultado"])
+    fecha_inspeccion(["fecha_inspeccion"])
+    Control_calidad --- id_control
+    Control_calidad --- valor_medido
+    Control_calidad --- resultado_cal
+    Control_calidad --- fecha_inspeccion
+
+    Defecto["Defecto"]
+    id_defecto(["<u>id_defecto</u>"])
+    codigo_defecto(["codigo_defecto"])
+    descripcion_def(["descripcion"])
+    gravedad_def(["gravedad"])
+    Defecto --- id_defecto
+    Defecto --- codigo_defecto
+    Defecto --- descripcion_def
+    Defecto --- gravedad_def
+
+    RelProyFab{"Opera en N:M"}
+    RelProyMod{"Encarga 1:N"}
+
+    Rel1{"Tiene 1:N"}
+    Rel2{"Emplea 1:N"}
+    Rel3{"Fabrica 1:N"}
+    Rel4{"Almacena 1:N"}
+
+    RelAsigTurno{"Asigna turno N:M:P"}
+    fecha_inicio_asig(["fecha_inicio_asig"])
+    fecha_fin_asig(["fecha_fin_asig"])
+    RelAsigTurno --- fecha_inicio_asig
+    RelAsigTurno --- fecha_fin_asig
+
+    RelPlanMant{"Tiene plan 1:N"}
+    RelSufreMant{"Sufre 1:N"}
+    RelOriginaMant{"Origina 1:N"}
+    RelTecnicoMant{"Realiza tecnico 1:N"}
+
+    Rel6{"Ejecuta 1:N"}
+    Rel7{"Se divide en 1:N"}
+    RelConfig{"Configura N:M"}
+
+    Rel8{"Suministra N:M"}
+    Rel9{"Instancia 1:N"}
+    Rel10{"Define 1:N"}
+
+    Rel11{"Incorpora 1:N"}
+    fecha_montaje(["fecha_montaje"])
+    Rel11 --- fecha_montaje
+
+    Rel12{"Pasa por 1:N"}
+    Rel13{"Define 1:N"}
+    Rel14{"Realiza 1:N"}
+    Rel15{"Enmarca 1:N"}
+
+    RelPrueba{"Define prueba 1:N"}
+    RelEvalPrueba{"Evalua prueba 1:N"}
+    Rel16{"Evalua 1:N"}
+    Rel17{"Detecta N:M"}
+
+    Proyecto --- |"(1,n)"| RelProyFab --- |"(0,n)"| Fabrica
+    Proyecto --- |"(1,1)"| RelProyMod --- |"(1,n)"| Modelo_vehiculo
+
+    Fabrica --- |"(1,1)"| Rel1 --- |"(0,n)"| Estacion_trabajo
+    Fabrica --- |"(1,1)"| Rel2 --- |"(0,n)"| Operador
+    Fabrica --- |"(1,1)"| Rel3 --- |"(0,n)"| Vehiculo
+    Fabrica --- |"(1,1)"| Rel4 --- |"(0,n)"| Componente_unidad
+
+    Operador --- |"(0,n)"| RelAsigTurno
+    Estacion_trabajo --- |"(0,n)"| RelAsigTurno
+    Turno --- |"(0,n)"| RelAsigTurno
+
+    Estacion_trabajo --- |"(1,1)"| RelPlanMant --- |"(0,n)"| Plan_mantenimiento
+    Estacion_trabajo --- |"(1,1)"| RelSufreMant --- |"(0,n)"| Intervencion_mantenimiento
+    Plan_mantenimiento --- |"(0,1)"| RelOriginaMant --- |"(0,n)"| Intervencion_mantenimiento
+    Operador --- |"(1,1)"| RelTecnicoMant --- |"(0,n)"| Intervencion_mantenimiento
+
+    Estacion_trabajo --- |"(1,1)"| Rel6 --- |"(0,n)"| Proceso
+    Proceso --- |"(1,1)"| Rel7 --- |"(1,n)"| Fase
+    Proceso --- |"(0,n)"| RelConfig --- |"(1,n)"| Tipo_componente
+
+    Proveedor --- |"(0,n)"| Rel8 --- |"(1,n)"| Tipo_componente
+    Tipo_componente --- |"(1,1)"| Rel9 --- |"(0,n)"| Componente_unidad
+
+    Modelo_vehiculo --- |"(1,1)"| Rel10 --- |"(0,n)"| Vehiculo
+    Vehiculo --- |"(0,1)"| Rel11 --- |"(0,n)"| Componente_unidad
+
+    Componente_unidad --- |"(1,1)"| Rel12 --- |"(0,n)"| Registro_produccion
+    Proceso --- |"(1,1)"| Rel13 --- |"(0,n)"| Registro_produccion
+    Operador --- |"(1,1)"| Rel14 --- |"(0,n)"| Registro_produccion
+    Turno --- |"(1,1)"| Rel15 --- |"(0,n)"| Registro_produccion
+
+    Tipo_componente --- |"(1,1)"| RelPrueba --- |"(1,n)"| Prueba_aptitud
+    Prueba_aptitud --- |"(1,1)"| RelEvalPrueba --- |"(0,n)"| Control_calidad
+    Registro_produccion --- |"(1,1)"| Rel16 --- |"(0,n)"| Control_calidad
+    Control_calidad --- |"(0,n)"| Rel17 --- |"(0,n)"| Defecto
