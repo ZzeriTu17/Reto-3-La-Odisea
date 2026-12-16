@@ -116,38 +116,45 @@ Reto-3-La-Odisea/
 
 ## Instalación y Ejecución
 
-Para ejecutar la aplicación de planta en cualquier equipo de forma aislada:
+Para ejecutar la aplicación de planta en cualquier equipo de forma aislada, sigue estos pasos desde la terminal en la carpeta raíz del proyecto:
 
-1. **Clonar el repositorio:**
+1. **Clonar el repositorio y entrar en el directorio:**
    ```bash
-   git clone [https://github.com/Iker665/Reto-3-La-Odisea.git](https://github.com/Iker665/Reto-3-La-Odisea.git)
-   cd Reto-3-La-Odisea
+   git clone <url-del-repositorio>
+   cd <carpeta-del-proyecto>
    ```
 
-2. **Crear y activar el entorno virtual:**
+2. **Crear el entorno virtual:**
+   ```bash
+   python -m venv venv
+   ```
+
+3. **Activar el entorno virtual según el sistema operativo:**
    * **Windows (PowerShell):**
      ```powershell
-     python -m venv venv
      .\venv\Scripts\Activate.ps1
+     ```
+   * **Windows (CMD):**
+     ```cmd
+     venv\Scripts\activate
      ```
    * **Linux / macOS:**
      ```bash
-     python3 -m venv venv
      source venv/bin/activate
      ```
 
-3. **Instalar las dependencias:**
+4. **Instalar las dependencias necesarias:**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Ejecutar el programa principal:**
+5. **Ejecutar el programa principal:**
    ```bash
    python "Programa Principal.py"
    ```
 
-5. **Abrir la plataforma web:**
-   Abrir el archivo `index.html` directamente en cualquier navegador web (o mediante *Live Server* en VS Code) para acceder a las simulaciones de planta, el configurador de vehículos y la sección internacional con el formulario de 30 preguntas (`cuestionario.html`).
+6. **Abrir la plataforma web:**
+   Abrir el archivo `index.html` en cualquier navegador web (o mediante un servidor local como *Live Server*) para acceder a las simulaciones de planta, el configurador de vehículos y el cuestionario internacional (`cuestionario.html`).
 
 ---
 
